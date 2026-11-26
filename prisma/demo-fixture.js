@@ -22,7 +22,7 @@ export const demoProjects = [
       upd("2026-11-05", "13:12", "ON_PROGRESS", "Daftar dependensi aplikasi dan kebutuhan kapasitas awal telah dipetakan.", "Kapasitas untuk salah satu layanan masih perlu dikonfirmasi.", "Minta konfirmasi kapasitas kepada pemilik layanan.", "Rizky Aditya"),
       upd("2026-11-06", "10:36", "ON_PROGRESS", "Rancangan landing zone dan pembagian lingkungan pengembangan mulai disusun.", null, "Tinjau rancangan akses dan jaringan dengan tim keamanan.", "Budi Santoso"),
       upd("2026-11-09", "15:28", "ON_PROGRESS", "Konfigurasi lingkungan uji disiapkan untuk memvalidasi konektivitas layanan.", "Persetujuan aturan jaringan masih menunggu tim infrastruktur.", "Tindak lanjuti persetujuan aturan jaringan.", "Budi Santoso"),
-      upd("2026-11-10", "11:04", "ON_PROGRESS", "Rencana migrasi awal dan kriteria pemulihan telah dirapikan untuk ditinjau.", null, "Jadwalkan review rencana migrasi bersama pemilik aplikasi.", "Rizky Aditya"),
+      upd("2026-11-26", "10:14", "ON_PROGRESS", "Review rencana migrasi menyepakati urutan pemindahan layanan dan pemeriksaan kesiapan lingkungan uji.", "Jadwal konfirmasi pemilik satu layanan masih diperlukan sebelum simulasi.", "Konfirmasi jadwal simulasi dan validasi rencana pemulihan bersama pemilik aplikasi.", "Rizky Aditya"),
     ],
   },
   {
@@ -41,7 +41,7 @@ export const demoProjects = [
       upd("2026-11-05", "14:08", "ON_PROGRESS", "Daftar indikator kinerja dan sumber data untuk tiap indikator mulai dipetakan.", "Masukan Finance untuk perhitungan manfaat belum diterima.", "Minta review asumsi manfaat dari tim Finance.", "Sari Wulandari"),
       upd("2026-11-06", "09:53", "PENDING", "Rancangan indikator diperbarui berdasarkan hasil pembahasan internal.", "Perhitungan manfaat belum dapat difinalisasi sebelum mendapat masukan Finance.", "Tindak lanjuti review Finance dan catat keputusan.", "Sari Wulandari"),
       upd("2026-11-09", "13:42", "PENDING", "Tim menyiapkan rincian perubahan yang diperlukan setelah validasi asumsi.", "Menunggu konfirmasi Finance terkait dasar perhitungan manfaat.", "Jadwalkan sesi singkat dengan Finance.", "Dewi Lestari"),
-      upd("2026-11-10", "15:16", "PENDING", "Ruang lingkup validasi manfaat dan daftar pertanyaan untuk Finance telah dirapikan.", "Persetujuan asumsi manfaat masih menjadi prasyarat untuk melanjutkan.", "Lanjutkan pembahasan dengan Finance sebelum review Komite TI B.", "Sari Wulandari"),
+      upd("2026-11-26", "14:22", "PENDING", "Daftar indikator dan bahan review Komite TI B telah dirapikan sambil menunggu validasi asumsi manfaat.", "Konfirmasi Finance atas dasar perhitungan manfaat belum diterima.", "Tindak lanjuti konfirmasi Finance dan jadwalkan review setelah asumsi disepakati.", "Sari Wulandari"),
     ],
   },
   {
@@ -58,7 +58,7 @@ export const demoProjects = [
       upd("2026-11-05", "09:18", "ON_PROGRESS", "Validasi hasil dan pemeriksaan konsistensi keluaran telah diselesaikan.", null, "Lakukan pemeriksaan akhir bersama pemilik proses.", "Sari Wulandari"),
       upd("2026-11-06", "15:03", "ON_PROGRESS", "Dokumentasi penggunaan dan catatan pengujian akhir dirapikan.", null, "Minta persetujuan akhir pemilik proses.", "Dewi Lestari"),
       upd("2026-11-09", "11:47", "SELESAI", "Pemilik proses menyetujui hasil akhir dan seluruh kriteria penerimaan terpenuhi.", null, "Arsipkan dokumentasi dan catatan serah terima.", "Sari Wulandari"),
-      upd("2026-11-10", "14:34", "SELESAI", "Serah terima dokumentasi selesai dan tindak lanjut pascapenyelesaian telah dicatat.", null, "Pantau tindak lanjut minor melalui proses operasional.", "Dewi Lestari"),
+      upd("2026-11-26", "09:38", "SELESAI", "Dokumentasi dan serah terima tetap lengkap; pemilik proses mengonfirmasi tidak ada temuan baru pada pemantauan awal.", null, "Lanjutkan pemantauan operasional dan catat bila muncul tindak lanjut.", "Dewi Lestari"),
     ],
   },
   {
@@ -72,7 +72,7 @@ export const demoProjects = [
       upd("2026-11-05", "15:41", "ON_PROGRESS", "Perbaikan validasi form project dan penyimpanan riwayat update telah diselesaikan.", null, "Lanjutkan pemeriksaan alur edit project.", "Sari Wulandari"),
       upd("2026-11-06", "11:22", "ON_PROGRESS", "Alur autentikasi dan pembatasan akses diuji pada skenario pengguna utama.", "Beberapa skenario akses perlu dikonfirmasi kembali.", "Ulangi pemeriksaan peran dan hak akses.", "Budi Santoso"),
       upd("2026-11-09", "08:54", "ON_PROGRESS", "Perbaikan hasil pemeriksaan akses diterapkan dan pengujian regresi dimulai.", null, "Selesaikan pemeriksaan regresi sebelum review.", "Sari Wulandari"),
-      upd("2026-11-10", "13:09", "ON_PROGRESS", "Ringkasan hasil pengujian dan daftar pekerjaan dashboard telah diperbarui.", null, "Tinjau prioritas dashboard bersama pemilik project.", "Budi Santoso"),
+      upd("2026-11-26", "13:16", "ON_PROGRESS", "Alur utama daftar, detail, dan pembaruan project telah ditinjau; catatan integrasi dashboard dirapikan untuk review.", "Umpan balik akhir dari pengguna frontend masih dibutuhkan.", "Review alur dengan tim frontend dan sepakati daftar perbaikan sebelum demo.", "Budi Santoso"),
     ],
   },
   {
@@ -89,7 +89,7 @@ export const demoProjects = [
       upd("2026-11-05", "10:07", "ON_PROGRESS", "Rancangan ringkasan indikator dan tampilan tindak lanjut mulai disusun.", "Definisi ambang batas untuk beberapa indikator belum disepakati.", "Minta masukan pemilik risiko atas ambang batas.", "Sari Wulandari"),
       upd("2026-11-06", "12:31", "ON_PROGRESS", "Prototipe dashboard awal ditinjau bersama perwakilan unit pengguna.", "Masukan terkait klasifikasi tingkat risiko masih dikumpulkan.", "Rangkum masukan unit dan perbarui rancangan.", "Sari Wulandari"),
       upd("2026-11-09", "09:44", "ON_PROGRESS", "Rancangan diperbarui dengan kategori risiko dan informasi tindak lanjut.", "Validasi nilai ambang batas masih menunggu pemilik risiko.", "Konfirmasi ambang batas sebelum pembahasan Komite TI B.", "Nikola Izzan"),
-      upd("2026-11-10", "15:38", "ON_PROGRESS", "Daftar indikator dan perubahan prototipe siap dibawa ke pembahasan berikutnya.", null, "Bahas rancangan pada Komite TI B dan catat keputusan.", "Sari Wulandari"),
+      upd("2026-11-26", "11:42", "ON_PROGRESS", "Prototipe dashboard dan daftar indikator telah diperbarui berdasarkan catatan pembahasan Komite TI B.", "Ambang batas untuk dua indikator masih menunggu persetujuan pemilik risiko.", "Konfirmasi ambang batas yang tersisa dan masukkan keputusan ke rancangan berikutnya.", "Sari Wulandari"),
     ],
   },
   {
@@ -106,7 +106,7 @@ export const demoProjects = [
       upd("2026-11-05", "08:43", "ON_PROGRESS", "Aturan pencocokan awal disusun untuk transaksi dengan referensi yang tersedia.", "Sampel transaksi untuk pengujian belum diterima.", "Minta sampel data uji dari unit Treasury.", "Budi Santoso"),
       upd("2026-11-06", "14:29", "PENDING", "Daftar kasus pencocokan dan pengecualian telah disiapkan untuk pengujian.", "Pengujian belum dapat dimulai tanpa sampel transaksi.", "Tindak lanjuti pengiriman data uji.", "Rizky Aditya"),
       upd("2026-11-09", "10:54", "PENDING", "Tim meninjau kembali kebutuhan data minimum untuk memulai validasi.", "Menunggu sampel transaksi dan konfirmasi format dari Treasury.", "Sepakati jadwal validasi setelah data diterima.", "Budi Santoso"),
-      upd("2026-11-10", "12:06", "PENDING", "Aturan pencocokan dan skenario uji telah dirapikan sambil menunggu data.", "Sampel transaksi masih menjadi penghambat pekerjaan berikutnya.", "Koordinasikan eskalasi permintaan data dengan pemilik Treasury.", "Rizky Aditya"),
+      upd("2026-11-26", "15:03", "PENDING", "Skenario uji dan aturan pencocokan sudah siap; tim meninjau ulang kebutuhan sampel agar validasi dapat dimulai segera.", "Sampel transaksi Treasury belum diterima.", "Minta kepastian waktu pengiriman sampel dari pemilik Treasury.", "Rizky Aditya"),
     ],
   },
   {
@@ -120,7 +120,7 @@ export const demoProjects = [
       upd("2026-11-05", "12:52", "ON_HOLD", "Pekerjaan integrasi dijeda karena akses ke lingkungan uji vendor belum tersedia.", "Akses lingkungan uji belum diberikan.", "Eskalasi permintaan akses melalui koordinator vendor.", "Dewi Lestari"),
       upd("2026-11-06", "08:59", "ON_HOLD", "Tim menyiapkan skenario uji agar dapat dijalankan setelah akses tersedia.", "Ketergantungan pada akses vendor masih belum terselesaikan.", "Minta kepastian jadwal aktivasi akses.", "Sari Wulandari"),
       upd("2026-11-09", "14:17", "ON_HOLD", "Dokumen integrasi dan daftar pemeriksaan teknis dirapikan selama menunggu akses.", "Lingkungan uji vendor belum dapat digunakan.", "Tinjau ulang jadwal uji bersama koordinator vendor.", "Dewi Lestari"),
-      upd("2026-11-10", "10:41", "ON_HOLD", "Rencana uji integrasi diperbarui dan siap dijalankan setelah akses dibuka.", "Akses lingkungan uji tetap menjadi penghambat utama.", "Mulai uji konektivitas segera setelah akses aktif.", "Sari Wulandari"),
+      upd("2026-11-26", "10:56", "ON_HOLD", "Skenario uji konektivitas dan daftar pemeriksaan akses telah disiapkan untuk digunakan setelah lingkungan vendor tersedia.", "Akses lingkungan uji vendor belum diberikan.", "Minta kepastian aktivasi akses melalui koordinator vendor sebelum menjadwalkan ulang pengujian.", "Sari Wulandari"),
     ],
   },
   {
@@ -134,7 +134,7 @@ export const demoProjects = [
       upd("2026-11-05", "13:34", "INISIASI", "Pemilik data dan pihak yang terlibat dalam konsolidasi laporan mulai diidentifikasi.", null, "Lengkapi daftar unit dan sumber data.", "Rizky Aditya"),
       upd("2026-11-06", "11:58", "INISIASI", "Perbedaan jadwal dan format pelaporan antarunit mulai dicatat.", "Contoh laporan dari beberapa unit masih belum tersedia.", "Tindak lanjuti pengumpulan contoh laporan.", "Nikola Izzan"),
       upd("2026-11-09", "15:49", "INISIASI", "Ruang lingkup awal dan pertanyaan untuk sesi kebutuhan telah disusun.", null, "Validasi ruang lingkup dengan pemilik proses kepatuhan.", "Rizky Aditya"),
-      upd("2026-11-10", "08:26", "INISIASI", "Daftar kebutuhan awal dirapikan sebagai bahan pembahasan dengan pemilik proses.", null, "Jadwalkan sesi konfirmasi kebutuhan dan target proses.", "Nikola Izzan"),
+      upd("2026-11-26", "08:51", "INISIASI", "Kebutuhan awal dan contoh format dari unit yang sudah diterima mulai dikelompokkan untuk menyusun ruang lingkup.", "Contoh laporan dari dua unit masih belum tersedia.", "Tindak lanjuti contoh yang belum diterima dan jadwalkan konfirmasi ruang lingkup dengan pemilik proses.", "Nikola Izzan"),
     ],
   },
 ];

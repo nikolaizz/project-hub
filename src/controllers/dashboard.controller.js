@@ -138,7 +138,18 @@ export async function getDashboard(req, res, next) {
   try {
     const now = new Date();
     const cutoff = new Date(now.getTime() - DAY_MS);
-    const [totalProjects, statusGroups, stageGroups, priorities, staleProjects] = await Promise.all([
+    const today = new Date(`${todayWIB()}T00:00:00Z`);
+    const currentWeek = new Date(today);
+    currentWeek.setUTCDate(today.getUTCDate() - ((today.getUTCDay() + 6) % 7));
+    const firstWeek = new Date(currentWeek);
+    firstWeek.setUTCDate(currentWeek.getUTCDate() - 7 * 7);
+    const weekStart = (offset) => {
+      const date = new Date(firstWeek);
+      date.setUTCDate(firstWeek.getUTCDate() + offset * 7);
+      return date.toISOString().slice(0, 10);
+    };
+    const activityByWeek = Array.from({ length: 8 }, (_, index) => ({ week: weekStart(index), updates: 0 }));
+    const [totalProjects, statusGroups, stageGroups, priorities, staleProjects, updates, timelineProjects] = await Promise.all([
       prisma.project.count(),
       prisma.project.groupBy({ by: ["status"], _count: { _all: true } }),
       prisma.projectStage.groupBy({ by: ["tahap", "status"], _count: { _all: true } }),
@@ -159,7 +170,28 @@ export async function getDashboard(req, res, next) {
           updates: { orderBy: { tanggalInput: "desc" }, take: 1, select: { tanggalInput: true } },
         },
       }),
+      prisma.projectUpdate.findMany({
+        where: { tanggal: { gte: firstWeek } },
+        select: { tanggal: true },
+      }),
+      prisma.project.findMany({
+        orderBy: [{ targetGoLive: "asc" }, { nama: "asc" }],
+        select: {
+          id: true,
+          nama: true,
+          status: true,
+          targetGoLive: true,
+          stages: { select: { tahap: true, status: true, tanggalRencana: true } },
+        },
+      }),
     ]);
+
+    for (const update of updates) {
+      const date = new Date(update.tanggal);
+      const days = Math.floor((date - firstWeek) / DAY_MS);
+      const index = Math.floor(days / 7);
+      if (index >= 0 && index < activityByWeek.length) activityByWeek[index].updates += 1;
+    }
 
     const statusCounts = Object.fromEntries(STATUS.map((status) => [status, 0]));
     for (const group of statusGroups) statusCounts[group.status] = group._count._all;
@@ -178,6 +210,8 @@ export async function getDashboard(req, res, next) {
         statusCounts,
         stageCounts,
         priorities,
+        activityByWeek,
+        timelineProjects,
         staleProjects: staleProjects.map((project) => {
           const lastProgressAt = project.updates[0]?.tanggalInput ?? null;
           return { ...project, lastProgressAt, hoursWithoutUpdate: hoursWithoutProgress(project, now) };
