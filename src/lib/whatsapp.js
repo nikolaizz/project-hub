@@ -1,5 +1,7 @@
-const STATUS_LABEL = { DRAFT: "Draft", INISIASI: "Inisiasi", ON_PROGRESS: "On Progress", PENDING: "Pending", ON_HOLD: "On Hold", SELESAI: "Selesai" };
-const STATUS_EMOJI = { DRAFT: "⚪", INISIASI: "🟣", ON_PROGRESS: "🔵", PENDING: "🟡", ON_HOLD: "🔴", SELESAI: "🟢" };
+import { DELIVERY_PHASE_LABEL } from "../constants/enums.js";
+
+const STATUS_LABEL = { ...DELIVERY_PHASE_LABEL, SELESAI: "Selesai" };
+const STATUS_EMOJI = { SELESAI: "🟢" };
 const KATEGORI_LABEL = { FS: "FS", CR_FORM: "CR Form", AIR_FORM: "AIR Form", IC_FORM: "IC Form", SC_FORM: "SC Form" };
 const PRIORITAS_LABEL = { LOW: "Low", MEDIUM: "Medium", HIGH: "High" };
 

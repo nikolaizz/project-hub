@@ -25,11 +25,18 @@ enum JenisProject {
 }
 
 enum ProjectStatus {
-  DRAFT
-  INISIASI
-  ON_PROGRESS
-  PENDING
-  ON_HOLD
+  ARCHITECTURE_REVIEW_FORUM
+  DETAILING_REQUIREMENT_DESIGN
+  DEVELOPMENT
+  TESTING_CONTROL_BOARD
+  TESTING
+  SECURITY_TEST
+  INFRASTRUCTURE_PREPARATION
+  DEPLOYMENT_PREPARATION
+  RELEASE_CONTROL_BOARD
+  DEPLOYMENT
+  PRODUCTION_TRIAL_RUN
+  LIVE_IMPLEMENTATION
   SELESAI
 }
 
@@ -40,16 +47,19 @@ enum Role {
   BUSINESS_PARTNER
 }
 
-enum TahapKomite {
-  PRA_KOMITE
-  KOMITE_TI_B
-  KOMITE_TI_A
-}
-
-enum StatusTahapan {
-  PLANNED
-  ON_PROGRESS
-  SELESAI
+enum DeliveryPhase {
+  ARCHITECTURE_REVIEW_FORUM
+  DETAILING_REQUIREMENT_DESIGN
+  DEVELOPMENT
+  TESTING_CONTROL_BOARD
+  TESTING
+  SECURITY_TEST
+  INFRASTRUCTURE_PREPARATION
+  DEPLOYMENT_PREPARATION
+  RELEASE_CONTROL_BOARD
+  DEPLOYMENT
+  PRODUCTION_TRIAL_RUN
+  LIVE_IMPLEMENTATION
 }
 
 enum Prioritas {
@@ -105,7 +115,7 @@ model User {
   createdAt    DateTime @default(now())
 
   projectUpdates ProjectUpdate[]
-  stageHistoryChanges ProjectStageHistory[]
+  deliveryPhaseHistoryChanges ProjectDeliveryPhaseHistory[]
 
 }
 
@@ -127,15 +137,15 @@ model Project {
   ownerPic      String
   tanggalProject DateTime       @db.Date
   targetGoLive  DateTime?       @db.Date
-  status        ProjectStatus   @default(INISIASI)
+  status        ProjectStatus   @default(ARCHITECTURE_REVIEW_FORUM)
   prioritas     Prioritas      @default(MEDIUM)
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 
   documents     Document[]
   updates       ProjectUpdate[]
-  stages        ProjectStage[]
-  stageHistory  ProjectStageHistory[]
+  deliveryPhases        ProjectDeliveryPhase[]
+  deliveryPhaseHistory  ProjectDeliveryPhaseHistory[]
 
   @@index([status])
   @@index([nama])
@@ -160,7 +170,7 @@ model ProjectUpdate {
   project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
   tanggal      DateTime      @db.Date            // tanggal update menurut WIB
   tanggalInput DateTime      @default(now())     // tanggal dan jam
-  status       ProjectStatus
+  status       String
   aktivitas    String
   kendala      String?
   nextAction   String
@@ -170,29 +180,29 @@ model ProjectUpdate {
   @@index([projectId, tanggalInput])
 }
 
-model ProjectStage {
-  id             Int           @id @default(autoincrement())
-  projectId      Int
-  project        Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  tahap          TahapKomite
-  tanggalRencana DateTime?     @db.Date
-  status         StatusTahapan @default(PLANNED)
-  catatan        String?
+model ProjectDeliveryPhase {
+  id               Int           @id @default(autoincrement())
+  projectId        Int
+  project          Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  phase            DeliveryPhase
+  tanggalRencana   DateTime?     @db.Date
+  tanggalRealisasi DateTime?     @db.Date
+  catatan          String?
 
-  @@unique([projectId, tahap])
+  @@unique([projectId, phase])
 }
 
-model ProjectStageHistory {
-  id             Int           @id @default(autoincrement())
-  projectId      Int
-  project        Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  tahap          TahapKomite
-  tanggalRencana DateTime?     @db.Date
-  status         StatusTahapan
-  catatan        String?
-  changedAt      DateTime      @default(now())
-  modifiedById   String?
-  modifiedBy     User?         @relation(fields: [modifiedById], references: [id], onDelete: SetNull)
+model ProjectDeliveryPhaseHistory {
+  id               Int           @id @default(autoincrement())
+  projectId        Int
+  project          Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  phase            DeliveryPhase
+  tanggalRencana   DateTime?     @db.Date
+  tanggalRealisasi DateTime?     @db.Date
+  catatan          String?
+  changedAt        DateTime      @default(now())
+  modifiedById     String?
+  modifiedBy       User?         @relation(fields: [modifiedById], references: [id], onDelete: SetNull)
 
   @@index([projectId, changedAt])
 }

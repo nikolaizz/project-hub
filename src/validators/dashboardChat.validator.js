@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PRIORITAS, STATUS, TAHAP, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
+import { PRIORITAS, STATUS, DELIVERY_PHASES, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
 
 const optionalText = z.string().trim().min(1).max(150).nullable();
 
@@ -11,7 +11,7 @@ export const dashboardChatIntentSchema = z.object({
   intent: z.enum(["count_projects", "list_projects", "project_latest_update", "list_stale_projects", "clarify", "unsupported"]),
   filters: z.object({
     status: z.enum(STATUS).nullable(),
-    currentStage: z.enum([...TAHAP, "SELESAI"]).nullable(),
+    currentPhase: z.enum([...DELIVERY_PHASES, "SELESAI"]).nullable(),
     priority: z.enum(PRIORITAS).nullable(),
     pmName: optionalText,
     bpName: optionalText,

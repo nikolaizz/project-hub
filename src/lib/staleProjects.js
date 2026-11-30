@@ -2,7 +2,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function staleProjectWhere(cutoff) {
   return {
-    status: { notIn: ["DRAFT", "SELESAI"] },
+    status: { not: "SELESAI" },
     createdAt: { lt: cutoff },
     updates: { none: { tanggalInput: { gte: cutoff } } },
   };

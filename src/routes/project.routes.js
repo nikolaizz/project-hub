@@ -6,13 +6,13 @@ import {
   createProject,
   updateProject,
   deleteProject,
-  updateStages
+  updateDeliveryPhases
 } from "../controllers/project.controller.js";
 import { uploadDocuments, listDocuments } from "../controllers/document.controller.js";
 import { validate } from "../middlewares/validate.js";
 import { ensureProject } from "../middlewares/ensureProject.js";
 import { uploadFiles } from "../middlewares/upload.js";
-import { createProjectSchema, updateProjectSchema, updateStagesSchema} from "../validators/project.validator.js";
+import { createProjectSchema, updateProjectSchema, updateDeliveryPhasesSchema } from "../validators/project.validator.js";
 import { authorizeProject, requireRole } from "../middlewares/auth.js";
 
 const router = Router();
@@ -27,7 +27,7 @@ router.put("/:id", authorizeProject, (req, res, next) => {
   if (profile && profile in req.body && req.body[profile] !== req.project[profile]) return res.status(403).json({ success: false, message: "Penugasan PM/BP hanya dapat diubah Admin" });
   next();
 }, validate(updateProjectSchema), updateProject);
-router.put("/:id/stages", authorizeProject, validate(updateStagesSchema), updateStages);
+router.put("/:id/delivery-phases", authorizeProject, validate(updateDeliveryPhasesSchema), updateDeliveryPhases);
 router.delete("/:id", requireRole("ADMIN"), deleteProject);
 
 // Dokumen: cek project ada dulu, baru terima file

@@ -1,14 +1,14 @@
 import prisma from "../lib/prisma.js";
-import { STATUS, KATEGORI, PRIORITAS, TAHAP, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
+import { STATUS, KATEGORI, PRIORITAS, DELIVERY_PHASES, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
 import { removeFiles } from "../lib/files.js";
-import { buildStages, currentStageFilter } from "../lib/stages.js";
+import { buildDeliveryPhases, currentPhaseFilter, getCurrentPhase } from "../lib/deliveryPhases.js";
 
 // Relasi data master yang ikut dikirim bersama project, tanpa mengambil kolom lain.
 const projectInclude = {
   pm: { select: { id: true, nama: true } },
   bp: { select: { id: true, nama: true } },
   unitPengusul: { select: { id: true, nama: true } },
-  stages: { orderBy: { tahap: "asc" } },
+  deliveryPhases: { orderBy: { phase: "asc" } },
 };
 
 // ---------- GET /projects ----------
@@ -17,7 +17,7 @@ export async function getProjects(req, res, next) {
     // Ambil filter dan pagination dari query URL; batasi jumlah hasil maksimal 100.
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(parseInt(req.query.limit) || 10, 100);
-    const { search, status, kategori, unitId, prioritas, tahap, tahun, pmId, bpId, unitKerjaDeveloper } = req.query;
+    const { search, status, kategori, unitId, prioritas, phase, tahun, pmId, bpId, unitKerjaDeveloper } = req.query;
 
     // Tolak filter yang tidak termasuk pilihan resmi sebelum menjalankan query database.
     if (status && !STATUS.includes(status)) {
@@ -39,8 +39,8 @@ export async function getProjects(req, res, next) {
         message: `Prioritas tidak valid. Pilihan: ${PRIORITAS.join(", ")}`,
       });
     }
-    if (tahap && ![...TAHAP, "SELESAI"].includes(tahap)) {
-      return res.status(400).json({ success: false, message: "Tahapan komite tidak valid" });
+    if (phase && ![...DELIVERY_PHASES, "SELESAI"].includes(phase)) {
+      return res.status(400).json({ success: false, message: "Delivery Phase tidak valid" });
     }
     if (pmId && typeof pmId !== "string") {
       return res.status(400).json({ success: false, message: "Project Manager tidak valid" });
@@ -68,7 +68,7 @@ export async function getProjects(req, res, next) {
       const year = Number(tahun);
       where.tanggalProject = { gte: new Date(Date.UTC(year, 0, 1)), lt: new Date(Date.UTC(year + 1, 0, 1)) };
     }
-    if (tahap) where.AND = currentStageFilter(tahap);
+    if (phase) where.AND = currentPhaseFilter(phase);
     if (search) {
       where.OR = [
         { nama: { contains: search, mode: "insensitive" } },
@@ -150,12 +150,12 @@ export async function getProjectById(req, res, next) {
           take: 20,
           include: { modifiedBy: { select: { id: true, nama: true } } },
         },
-        stageHistory: {
+        deliveryPhaseHistory: {
           orderBy: { changedAt: "desc" },
           take: 20,
           include: { modifiedBy: { select: { id: true, nama: true } } },
         },
-        _count: { select: { updates: true, stageHistory: true } },
+        _count: { select: { updates: true, deliveryPhaseHistory: true } },
       },
     });
 
@@ -206,10 +206,10 @@ export async function createProject(req, res, next) {
         ownerPic: d.ownerPic,
         tanggalProject: new Date(d.tanggalProject),
         targetGoLive: d.targetGoLive ? new Date(d.targetGoLive) : null,
-        status: d.status,
+        status: getCurrentPhase(buildDeliveryPhases(d.deliveryPhases)),
         prioritas: d.prioritas,
-        stages: {
-          create: buildStages(d.stages),
+        deliveryPhases: {
+          create: buildDeliveryPhases(d.deliveryPhases),
         },
       },
       include: projectInclude,
@@ -305,48 +305,50 @@ export async function deleteProject(req, res, next) {
   }
 }
 
-// ---------- PUT /projects/:id/stages ----------
-export async function updateStages(req, res, next) {
+// ---------- PUT /projects/:id/delivery-phases ----------
+export async function updateDeliveryPhases(req, res, next) {
   try {
     const projectId = Number(req.params.id);
-    const { stages } = req.body; // sudah divalidasi
+    const { deliveryPhases } = req.body; // sudah divalidasi
 
     const result = await prisma.$transaction(async (tx) => {
       const date = (value) => value ? new Date(value).toISOString().slice(0, 10) : null;
-      for (const s of stages) {
-        const where = { projectId_tahap: { projectId, tahap: s.tahap } };
-        const existing = await tx.projectStage.findUnique({ where });
+      for (const phase of deliveryPhases) {
+        const where = { projectId_phase: { projectId, phase: phase.phase } };
+        const existing = await tx.projectDeliveryPhase.findUnique({ where });
         // Hanya ubah field yang memang dikirim
         const data = {};
-        if (s.tanggalRencana !== undefined) {
-          data.tanggalRencana = s.tanggalRencana ? new Date(s.tanggalRencana) : null;
+        if (phase.tanggalRencana !== undefined) {
+          data.tanggalRencana = phase.tanggalRencana ? new Date(phase.tanggalRencana) : null;
         }
-        if (s.status !== undefined) data.status = s.status;
-        if (s.catatan !== undefined) data.catatan = s.catatan || null;
+        if (phase.tanggalRealisasi !== undefined) {
+          data.tanggalRealisasi = phase.tanggalRealisasi ? new Date(phase.tanggalRealisasi) : null;
+        }
+        if (phase.catatan !== undefined) data.catatan = phase.catatan || null;
 
-        const saved = await tx.projectStage.upsert({
+        const saved = await tx.projectDeliveryPhase.upsert({
           where,
           update: data,
           create: {
             projectId,
-            tahap: s.tahap,
+            phase: phase.phase,
             tanggalRencana: data.tanggalRencana ?? null,
-            status: data.status ?? "PLANNED",
+            tanggalRealisasi: data.tanggalRealisasi ?? null,
             catatan: data.catatan ?? null,
           },
         });
         const changed = !existing ||
-          (s.tanggalRencana !== undefined && date(existing.tanggalRencana) !== date(saved.tanggalRencana)) ||
-          (s.status !== undefined && existing.status !== saved.status) ||
-          (s.catatan !== undefined && existing.catatan !== saved.catatan);
+          (phase.tanggalRencana !== undefined && date(existing.tanggalRencana) !== date(saved.tanggalRencana)) ||
+          (phase.tanggalRealisasi !== undefined && date(existing.tanggalRealisasi) !== date(saved.tanggalRealisasi)) ||
+          (phase.catatan !== undefined && existing.catatan !== saved.catatan);
 
         if (changed) {
-          await tx.projectStageHistory.create({
+          await tx.projectDeliveryPhaseHistory.create({
             data: {
               projectId,
-              tahap: saved.tahap,
+              phase: saved.phase,
               tanggalRencana: saved.tanggalRencana,
-              status: saved.status,
+              tanggalRealisasi: saved.tanggalRealisasi,
               catatan: saved.catatan,
               modifiedById: req.user?.id ?? null,
             },
@@ -354,13 +356,16 @@ export async function updateStages(req, res, next) {
         }
       }
 
-      return tx.projectStage.findMany({
+      const phases = await tx.projectDeliveryPhase.findMany({ where: { projectId } });
+      await tx.project.update({ where: { id: projectId }, data: { status: getCurrentPhase(phases) } });
+
+      return tx.projectDeliveryPhase.findMany({
         where: { projectId },
-        orderBy: { tahap: "asc" },
+        orderBy: { phase: "asc" },
       });
     });
 
-    res.json({ success: true, message: "Tahapan berhasil diperbarui", data: result });
+    res.json({ success: true, message: "Delivery Phase berhasil diperbarui", data: result });
   } catch (err) {
     next(err);
   }

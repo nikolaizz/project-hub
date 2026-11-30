@@ -1,24 +1,25 @@
 import { createHash } from "node:crypto";
 import prisma from "../lib/prisma.js";
-import { STATUS, TAHAP, STATUS_TAHAPAN } from "../constants/enums.js";
+import { STATUS, DELIVERY_PHASES, DELIVERY_PHASE_LABEL } from "../constants/enums.js";
 import { todayWIB } from "../lib/dates.js";
 import { hoursWithoutProgress, sortStaleProjects, staleProjectWhere } from "../lib/staleProjects.js";
+import { getCurrentPhase } from "../lib/deliveryPhases.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const aiSummaryKey = "portfolio";
 const aiSummaryProjectInclude = {
   pm: { select: { nama: true } },
-  stages: {
-    orderBy: { tahap: "asc" },
-    select: { tahap: true, status: true, tanggalRencana: true },
+  deliveryPhases: {
+    orderBy: { phase: "asc" },
+    select: { phase: true, tanggalRencana: true, tanggalRealisasi: true },
   },
   updates: {
     orderBy: [{ tanggalInput: "asc" }, { id: "asc" }],
     select: { status: true, tanggalInput: true, aktivitas: true, kendala: true, nextAction: true },
   },
-  stageHistory: {
+  deliveryPhaseHistory: {
     orderBy: [{ changedAt: "asc" }, { id: "asc" }],
-    select: { tahap: true, status: true, changedAt: true },
+    select: { phase: true, tanggalRealisasi: true, changedAt: true },
   },
 };
 
@@ -33,9 +34,9 @@ async function getAiSummaryProjects() {
       targetGoLive: true,
       createdAt: true,
       pm: aiSummaryProjectInclude.pm,
-      stages: aiSummaryProjectInclude.stages,
+      deliveryPhases: aiSummaryProjectInclude.deliveryPhases,
       updates: aiSummaryProjectInclude.updates,
-      stageHistory: aiSummaryProjectInclude.stageHistory,
+      deliveryPhaseHistory: aiSummaryProjectInclude.deliveryPhaseHistory,
     },
   });
 }
@@ -57,26 +58,25 @@ function safeText(value, maxLength = 500) {
 function buildModelProjects(projects, now, today, weeklyBlockers) {
   const blockerProjectIds = new Set(weeklyBlockers.map((blocker) => blocker.projectId));
   return projects.flatMap((project) => {
-    if (["DRAFT", "SELESAI"].includes(project.status)) return [];
+    if (project.status === "SELESAI") return [];
 
     const latestUpdate = project.updates.at(-1) ?? null;
     const lastProgressAt = latestUpdate?.tanggalInput ?? null;
     const daysWithoutUpdate = Math.floor(Math.max(0, now.getTime() - new Date(lastProgressAt ?? project.createdAt).getTime()) / DAY_MS);
-    const stages = project.stages.map((stage) => {
-      const daysOverdue = stage.status !== "SELESAI" && stage.tanggalRencana
-        ? Math.max(0, dayOffset(stage.tanggalRencana, today) * -1)
+    const deliveryPhases = project.deliveryPhases.map((phase) => {
+      const daysOverdue = !phase.tanggalRealisasi && phase.tanggalRencana
+        ? Math.max(0, dayOffset(phase.tanggalRencana, today) * -1)
         : 0;
-      return { tahap: stage.tahap, status: stage.status, tanggalRencana: stage.tanggalRencana, daysOverdue };
+      return { phase: phase.phase, tanggalRencana: phase.tanggalRencana, tanggalRealisasi: phase.tanggalRealisasi, daysOverdue };
     });
     // shortcut: the attention horizon is 30 days, adjust if dashboard policy changes.
-    const upcomingStage = stages.some((stage) => stage.tanggalRencana && dayOffset(stage.tanggalRencana, today) >= 0 && dayOffset(stage.tanggalRencana, today) <= 30);
+    const upcomingPhase = deliveryPhases.some((phase) => phase.tanggalRencana && dayOffset(phase.tanggalRencana, today) >= 0 && dayOffset(phase.tanggalRencana, today) <= 30);
     const upcomingTarget = project.targetGoLive && dayOffset(project.targetGoLive, today) >= 0 && dayOffset(project.targetGoLive, today) <= 30;
     const candidate = project.prioritas === "HIGH"
-      || ["PENDING", "ON_HOLD"].includes(project.status)
       || !lastProgressAt
       || daysWithoutUpdate >= 1
-      || stages.some((stage) => stage.daysOverdue > 0)
-      || upcomingStage
+      || deliveryPhases.some((phase) => phase.daysOverdue > 0)
+      || upcomingPhase
       || upcomingTarget
       || blockerProjectIds.has(project.id);
     if (!candidate) return [];
@@ -91,20 +91,19 @@ function buildModelProjects(projects, now, today, weeklyBlockers) {
       lastProgressAt,
       daysWithoutUpdate,
       latestUpdate: latestUpdate ? {
-        status: latestUpdate.status,
         aktivitas: safeText(latestUpdate.aktivitas, 300),
         kendala: safeText(latestUpdate.kendala, 300),
         nextAction: safeText(latestUpdate.nextAction, 300),
       } : null,
-      stages,
+      currentPhase: getCurrentPhase(project.deliveryPhases),
+      deliveryPhases,
     }];
   });
 }
 
 function getPeriodChanges(projects, periodStart) {
   const completedProjectIds = new Set();
-  const committeeStageAdvances = [];
-  const progressRank = { PLANNED: 0, ON_PROGRESS: 1, SELESAI: 2 };
+  const deliveryPhaseAdvances = [];
 
   for (const project of projects) {
     let previousProjectStatus = null;
@@ -115,23 +114,24 @@ function getPeriodChanges(projects, periodStart) {
       previousProjectStatus = update.status;
     }
 
-    const previousStageStatus = new Map();
-    for (const change of project.stageHistory) {
-      const previous = previousStageStatus.get(change.tahap) ?? "PLANNED";
-      if (new Date(change.changedAt) >= periodStart && progressRank[change.status] > progressRank[previous]) {
-        committeeStageAdvances.push({
+    const previousRealization = new Map();
+    for (const change of project.deliveryPhaseHistory) {
+      const previous = previousRealization.get(change.phase) ?? null;
+      if (new Date(change.changedAt) >= periodStart && !previous && change.tanggalRealisasi) {
+        deliveryPhaseAdvances.push({
           projectId: project.id,
           date: change.changedAt,
-          stage: change.tahap,
-          from: previous,
-          to: change.status,
+          phase: change.phase,
         });
       }
-      previousStageStatus.set(change.tahap, change.status);
+      previousRealization.set(change.phase, change.tanggalRealisasi);
     }
+    if (project.status === "SELESAI" && project.deliveryPhaseHistory.some((change) =>
+      change.phase === DELIVERY_PHASES.at(-1) && change.tanggalRealisasi && new Date(change.changedAt) >= periodStart
+    )) completedProjectIds.add(project.id);
   }
 
-  return { completedProjectIds: [...completedProjectIds], committeeStageAdvances };
+  return { completedProjectIds: [...completedProjectIds], deliveryPhaseAdvances };
 }
 
 export async function getDashboard(req, res, next) {
@@ -149,14 +149,13 @@ export async function getDashboard(req, res, next) {
       return date.toISOString().slice(0, 10);
     };
     const activityByWeek = Array.from({ length: 8 }, (_, index) => ({ week: weekStart(index), updates: 0 }));
-    const [totalProjects, statusGroups, stageGroups, priorities, staleProjects, updates, timelineProjects] = await Promise.all([
+    const [totalProjects, statusGroups, priorities, staleProjects, updates, timelineProjects] = await Promise.all([
       prisma.project.count(),
       prisma.project.groupBy({ by: ["status"], _count: { _all: true } }),
-      prisma.projectStage.groupBy({ by: ["tahap", "status"], _count: { _all: true } }),
       prisma.project.findMany({
         take: 5,
         orderBy: [{ prioritas: "desc" }, { updatedAt: "desc" }, { id: "desc" }],
-        select: { id: true, nama: true, kodeProject: true, prioritas: true, status: true, stages: { select: { tahap: true, status: true } } },
+        select: { id: true, nama: true, kodeProject: true, prioritas: true, status: true, deliveryPhases: { select: { phase: true, tanggalRealisasi: true } } },
       }),
       prisma.project.findMany({
         where: staleProjectWhere(cutoff),
@@ -181,7 +180,7 @@ export async function getDashboard(req, res, next) {
           nama: true,
           status: true,
           targetGoLive: true,
-          stages: { select: { tahap: true, status: true, tanggalRencana: true } },
+          deliveryPhases: { select: { phase: true, tanggalRencana: true, tanggalRealisasi: true } },
         },
       }),
     ]);
@@ -196,11 +195,8 @@ export async function getDashboard(req, res, next) {
     const statusCounts = Object.fromEntries(STATUS.map((status) => [status, 0]));
     for (const group of statusGroups) statusCounts[group.status] = group._count._all;
 
-    const stageCounts = Object.fromEntries(TAHAP.map((tahap) => [
-      tahap,
-      Object.fromEntries(STATUS_TAHAPAN.map((status) => [status, 0])),
-    ]));
-    for (const group of stageGroups) stageCounts[group.tahap][group.status] = group._count._all;
+    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, 0]));
+    for (const project of timelineProjects) deliveryPhaseCounts[getCurrentPhase(project.deliveryPhases)] += 1;
     sortStaleProjects(staleProjects);
 
     res.json({
@@ -208,7 +204,7 @@ export async function getDashboard(req, res, next) {
       data: {
         totalProjects,
         statusCounts,
-        stageCounts,
+        deliveryPhaseCounts,
         priorities,
         activityByWeek,
         timelineProjects,
@@ -253,13 +249,11 @@ export async function createAiSummary(req, res) {
     const today = todayWIB();
     const periodStartDate = new Date(Date.parse(`${today}T00:00:00Z`) - 6 * DAY_MS).toISOString().slice(0, 10);
     const periodStart = new Date(`${periodStartDate}T00:00:00+07:00`);
-    const [totalProjects, statusGroups, priorityGroups, stageGroups, projects, highHoldCount] = await Promise.all([
+    const [totalProjects, statusGroups, priorityGroups, projects] = await Promise.all([
       prisma.project.count(),
       prisma.project.groupBy({ by: ["status"], _count: { _all: true } }),
       prisma.project.groupBy({ by: ["prioritas"], _count: { _all: true } }),
-      prisma.projectStage.groupBy({ by: ["tahap", "status"], _count: { _all: true } }),
       getAiSummaryProjects(),
-      prisma.project.count({ where: { status: "ON_HOLD", prioritas: "HIGH" } }),
     ]);
     const dataHash = hashAiSummaryProjects(projects);
 
@@ -267,8 +261,8 @@ export async function createAiSummary(req, res) {
     for (const group of statusGroups) statusCounts[group.status] = group._count._all;
     const priorityCounts = Object.fromEntries(["HIGH", "MEDIUM", "LOW"].map((priority) => [priority, 0]));
     for (const group of priorityGroups) priorityCounts[group.prioritas] = group._count._all;
-    const stageCounts = Object.fromEntries(TAHAP.map((tahap) => [tahap, Object.fromEntries(STATUS_TAHAPAN.map((status) => [status, 0]))]));
-    for (const group of stageGroups) stageCounts[group.tahap][group.status] = group._count._all;
+    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, 0]));
+    for (const project of projects) deliveryPhaseCounts[getCurrentPhase(project.deliveryPhases)] += 1;
 
     const projectDetails = new Map(projects.map((project) => [project.id, project]));
     const weeklyBlockers = projects.flatMap((project) => project.updates
@@ -276,7 +270,7 @@ export async function createAiSummary(req, res) {
       .map((update) => ({ projectId: project.id, projectName: project.nama, reportedAt: update.tanggalInput, description: safeText(update.kendala, 500) })));
     const changesThisPeriod = getPeriodChanges(projects, periodStart);
     const modelProjects = buildModelProjects(projects, now, today, weeklyBlockers);
-    const stageAdvances = new Set(changesThisPeriod.committeeStageAdvances.map((change) => change.projectId)).size;
+    const phaseAdvances = new Set(changesThisPeriod.deliveryPhaseAdvances.map((change) => change.projectId)).size;
 
     const input = {
       meta: { asOf: now.toISOString(), timezone: "Asia/Jakarta", period: { start: periodStartDate, end: today } },
@@ -284,26 +278,25 @@ export async function createAiSummary(req, res) {
         totalProjects,
         statusCounts,
         priorityCounts,
-        highPriorityOnHold: highHoldCount,
-        committeeStageCounts: stageCounts,
+        deliveryPhaseCounts,
         staleActiveProjectCount: modelProjects.filter((project) => project.daysWithoutUpdate >= 1).length,
       },
       projects: modelProjects,
       weeklyBlockers: weeklyBlockers.map(({ projectId, projectName, reportedAt, description }) => ({ projectId, projectName, reportedAt, description })),
       changesThisPeriod: {
         completedProjectCount: changesThisPeriod.completedProjectIds.length,
-        committeeStageAdvanceCount: stageAdvances,
+        deliveryPhaseAdvanceCount: phaseAdvances,
       },
       labels: {
-        status: { ON_PROGRESS: "On Progress", PENDING: "Pending", ON_HOLD: "On Hold", SELESAI: "Selesai", DRAFT: "Draft" },
-        stage: { PRA_KOMITE: "Pra-Komite", KOMITE_TI_A: "Komite TI A", KOMITE_TI_B: "Komite TI B" },
+        status: { ...DELIVERY_PHASE_LABEL, SELESAI: "Selesai" },
+        deliveryPhase: DELIVERY_PHASE_LABEL,
         priority: { HIGH: "High", MEDIUM: "Medium", LOW: "Low" },
       },
       constraints: [
     // Akurasi
     "Gunakan hanya data yang tersedia; jangan mengarang fakta, angka, sebab, atau rekomendasi.",
-    "Untuk project DRAFT atau SELESAI, jangan masukkan ke daftar project yang belum diupdate.",
-    "Gunakan changesThisPeriod untuk jumlah project selesai dan kemajuan tahapan; jangan menghitung dari status akhir saja.",
+    "Untuk project berstatus SELESAI, jangan masukkan ke daftar project yang belum diupdate.",
+    "Gunakan changesThisPeriod untuk jumlah project selesai dan kemajuan Delivery Phase; jangan menghitung dari status akhir saja.",
 
     // Struktur: satu project hanya muncul sekali
     "Setiap project hanya boleh muncul SATU kali di seluruh output. Gabungkan masalah dan tindakan dalam satu item attention (insight + action); jangan ulangi di bagian lain.",
@@ -318,7 +311,7 @@ export async function createAiSummary(req, res) {
 
     // Gaya bahasa
     "Jangan menyalin teks mentah dari data (termasuk teks acak seperti 'asdf'); rangkum maknanya. Kutipan hanya boleh jika sangat penting dan maksimal 3 kata.",
-    "Terjemahkan nilai enum memakai labels (mis. KOMITE_TI_B menjadi 'Komite TI B', ON_PROGRESS menjadi 'On Progress'). Jangan tampilkan nilai berformat database.",
+    "Terjemahkan nilai enum memakai labels. Jangan tampilkan nilai berformat database.",
     "Tampilkan keterlambatan sebagai jumlah hari (mis. 'terlambat 20 hari'), bukan tanggal rencana. Pakai daysOverdue dari data; jangan hitung sendiri.",
     "Pisahkan masalah kualitas data (update tidak informatif) ke dataQualityNote; jangan campur dengan status project di insight.",
     "Gunakan angka spesifik, hindari kata kabur seperti 'cukup baik' atau 'beberapa'.",
@@ -378,11 +371,10 @@ export async function createAiSummary(req, res) {
       dataQualityNote,
       totalProjects,
       statusCounts,
-      highPriorityOnHold: highHoldCount,
       period: { start: periodStartDate, end: today },
       blockerUpdateCount: weeklyBlockers.length,
       completedProjectCount: changesThisPeriod.completedProjectIds.length,
-      stageChangeProjectCount: stageAdvances,
+      deliveryPhaseChangeProjectCount: phaseAdvances,
     };
     const generatedAt = new Date();
     const isStale = hashAiSummaryProjects(await getAiSummaryProjects()) !== dataHash;

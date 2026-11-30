@@ -267,7 +267,7 @@ export type UserWhereInput = {
   projectManager?: Prisma.XOR<Prisma.ProjectManagerNullableScalarRelationFilter, Prisma.ProjectManagerWhereInput> | null
   businessPartner?: Prisma.XOR<Prisma.BusinessPartnerNullableScalarRelationFilter, Prisma.BusinessPartnerWhereInput> | null
   projectUpdates?: Prisma.ProjectUpdateListRelationFilter
-  stageHistoryChanges?: Prisma.ProjectStageHistoryListRelationFilter
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -285,7 +285,7 @@ export type UserOrderByWithRelationInput = {
   projectManager?: Prisma.ProjectManagerOrderByWithRelationInput
   businessPartner?: Prisma.BusinessPartnerOrderByWithRelationInput
   projectUpdates?: Prisma.ProjectUpdateOrderByRelationAggregateInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryOrderByRelationAggregateInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -306,7 +306,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   projectManager?: Prisma.XOR<Prisma.ProjectManagerNullableScalarRelationFilter, Prisma.ProjectManagerWhereInput> | null
   businessPartner?: Prisma.XOR<Prisma.BusinessPartnerNullableScalarRelationFilter, Prisma.BusinessPartnerWhereInput> | null
   projectUpdates?: Prisma.ProjectUpdateListRelationFilter
-  stageHistoryChanges?: Prisma.ProjectStageHistoryListRelationFilter
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryListRelationFilter
 }, "id" | "email" | "projectManagerId" | "businessPartnerId">
 
 export type UserOrderByWithAggregationInput = {
@@ -358,7 +358,7 @@ export type UserCreateInput = {
   projectManager?: Prisma.ProjectManagerCreateNestedOneWithoutUserInput
   businessPartner?: Prisma.BusinessPartnerCreateNestedOneWithoutUserInput
   projectUpdates?: Prisma.ProjectUpdateCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -374,7 +374,7 @@ export type UserUncheckedCreateInput = {
   businessPartnerId?: string | null
   createdAt?: Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserUpdateInput = {
@@ -390,7 +390,7 @@ export type UserUpdateInput = {
   projectManager?: Prisma.ProjectManagerUpdateOneWithoutUserNestedInput
   businessPartner?: Prisma.BusinessPartnerUpdateOneWithoutUserNestedInput
   projectUpdates?: Prisma.ProjectUpdateUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -406,7 +406,7 @@ export type UserUncheckedUpdateInput = {
   businessPartnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -600,20 +600,20 @@ export type UserUpdateOneWithoutProjectUpdatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectUpdatesInput, Prisma.UserUpdateWithoutProjectUpdatesInput>, Prisma.UserUncheckedUpdateWithoutProjectUpdatesInput>
 }
 
-export type UserCreateNestedOneWithoutStageHistoryChangesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutStageHistoryChangesInput, Prisma.UserUncheckedCreateWithoutStageHistoryChangesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStageHistoryChangesInput
+export type UserCreateNestedOneWithoutDeliveryPhaseHistoryChangesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedCreateWithoutDeliveryPhaseHistoryChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeliveryPhaseHistoryChangesInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneWithoutStageHistoryChangesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutStageHistoryChangesInput, Prisma.UserUncheckedCreateWithoutStageHistoryChangesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStageHistoryChangesInput
-  upsert?: Prisma.UserUpsertWithoutStageHistoryChangesInput
+export type UserUpdateOneWithoutDeliveryPhaseHistoryChangesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedCreateWithoutDeliveryPhaseHistoryChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeliveryPhaseHistoryChangesInput
+  upsert?: Prisma.UserUpsertWithoutDeliveryPhaseHistoryChangesInput
   disconnect?: Prisma.UserWhereInput | boolean
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStageHistoryChangesInput, Prisma.UserUpdateWithoutStageHistoryChangesInput>, Prisma.UserUncheckedUpdateWithoutStageHistoryChangesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUpdateWithoutDeliveryPhaseHistoryChangesInput>, Prisma.UserUncheckedUpdateWithoutDeliveryPhaseHistoryChangesInput>
 }
 
 export type UserCreateWithoutProjectManagerInput = {
@@ -628,7 +628,7 @@ export type UserCreateWithoutProjectManagerInput = {
   createdAt?: Date | string
   businessPartner?: Prisma.BusinessPartnerCreateNestedOneWithoutUserInput
   projectUpdates?: Prisma.ProjectUpdateCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectManagerInput = {
@@ -643,7 +643,7 @@ export type UserUncheckedCreateWithoutProjectManagerInput = {
   businessPartnerId?: string | null
   createdAt?: Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectManagerInput = {
@@ -674,7 +674,7 @@ export type UserUpdateWithoutProjectManagerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   businessPartner?: Prisma.BusinessPartnerUpdateOneWithoutUserNestedInput
   projectUpdates?: Prisma.ProjectUpdateUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectManagerInput = {
@@ -689,7 +689,7 @@ export type UserUncheckedUpdateWithoutProjectManagerInput = {
   businessPartnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserCreateWithoutBusinessPartnerInput = {
@@ -704,7 +704,7 @@ export type UserCreateWithoutBusinessPartnerInput = {
   createdAt?: Date | string
   projectManager?: Prisma.ProjectManagerCreateNestedOneWithoutUserInput
   projectUpdates?: Prisma.ProjectUpdateCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserUncheckedCreateWithoutBusinessPartnerInput = {
@@ -719,7 +719,7 @@ export type UserUncheckedCreateWithoutBusinessPartnerInput = {
   projectManagerId?: string | null
   createdAt?: Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedCreateNestedManyWithoutModifiedByInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserCreateOrConnectWithoutBusinessPartnerInput = {
@@ -750,7 +750,7 @@ export type UserUpdateWithoutBusinessPartnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectManager?: Prisma.ProjectManagerUpdateOneWithoutUserNestedInput
   projectUpdates?: Prisma.ProjectUpdateUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBusinessPartnerInput = {
@@ -765,7 +765,7 @@ export type UserUncheckedUpdateWithoutBusinessPartnerInput = {
   projectManagerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectUpdates?: Prisma.ProjectUpdateUncheckedUpdateManyWithoutModifiedByNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserCreateWithoutProjectUpdatesInput = {
@@ -780,7 +780,7 @@ export type UserCreateWithoutProjectUpdatesInput = {
   createdAt?: Date | string
   projectManager?: Prisma.ProjectManagerCreateNestedOneWithoutUserInput
   businessPartner?: Prisma.BusinessPartnerCreateNestedOneWithoutUserInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectUpdatesInput = {
@@ -795,7 +795,7 @@ export type UserUncheckedCreateWithoutProjectUpdatesInput = {
   projectManagerId?: string | null
   businessPartnerId?: string | null
   createdAt?: Date | string
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedCreateNestedManyWithoutModifiedByInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedCreateNestedManyWithoutModifiedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectUpdatesInput = {
@@ -826,7 +826,7 @@ export type UserUpdateWithoutProjectUpdatesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectManager?: Prisma.ProjectManagerUpdateOneWithoutUserNestedInput
   businessPartner?: Prisma.BusinessPartnerUpdateOneWithoutUserNestedInput
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUpdateManyWithoutModifiedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectUpdatesInput = {
@@ -841,10 +841,10 @@ export type UserUncheckedUpdateWithoutProjectUpdatesInput = {
   projectManagerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessPartnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stageHistoryChanges?: Prisma.ProjectStageHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
+  deliveryPhaseHistoryChanges?: Prisma.ProjectDeliveryPhaseHistoryUncheckedUpdateManyWithoutModifiedByNestedInput
 }
 
-export type UserCreateWithoutStageHistoryChangesInput = {
+export type UserCreateWithoutDeliveryPhaseHistoryChangesInput = {
   id: string
   nama: string
   email: string
@@ -859,7 +859,7 @@ export type UserCreateWithoutStageHistoryChangesInput = {
   projectUpdates?: Prisma.ProjectUpdateCreateNestedManyWithoutModifiedByInput
 }
 
-export type UserUncheckedCreateWithoutStageHistoryChangesInput = {
+export type UserUncheckedCreateWithoutDeliveryPhaseHistoryChangesInput = {
   id: string
   nama: string
   email: string
@@ -874,23 +874,23 @@ export type UserUncheckedCreateWithoutStageHistoryChangesInput = {
   projectUpdates?: Prisma.ProjectUpdateUncheckedCreateNestedManyWithoutModifiedByInput
 }
 
-export type UserCreateOrConnectWithoutStageHistoryChangesInput = {
+export type UserCreateOrConnectWithoutDeliveryPhaseHistoryChangesInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutStageHistoryChangesInput, Prisma.UserUncheckedCreateWithoutStageHistoryChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedCreateWithoutDeliveryPhaseHistoryChangesInput>
 }
 
-export type UserUpsertWithoutStageHistoryChangesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutStageHistoryChangesInput, Prisma.UserUncheckedUpdateWithoutStageHistoryChangesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutStageHistoryChangesInput, Prisma.UserUncheckedCreateWithoutStageHistoryChangesInput>
+export type UserUpsertWithoutDeliveryPhaseHistoryChangesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedUpdateWithoutDeliveryPhaseHistoryChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedCreateWithoutDeliveryPhaseHistoryChangesInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutStageHistoryChangesInput = {
+export type UserUpdateToOneWithWhereWithoutDeliveryPhaseHistoryChangesInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutStageHistoryChangesInput, Prisma.UserUncheckedUpdateWithoutStageHistoryChangesInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDeliveryPhaseHistoryChangesInput, Prisma.UserUncheckedUpdateWithoutDeliveryPhaseHistoryChangesInput>
 }
 
-export type UserUpdateWithoutStageHistoryChangesInput = {
+export type UserUpdateWithoutDeliveryPhaseHistoryChangesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -905,7 +905,7 @@ export type UserUpdateWithoutStageHistoryChangesInput = {
   projectUpdates?: Prisma.ProjectUpdateUpdateManyWithoutModifiedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutStageHistoryChangesInput = {
+export type UserUncheckedUpdateWithoutDeliveryPhaseHistoryChangesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -927,12 +927,12 @@ export type UserUncheckedUpdateWithoutStageHistoryChangesInput = {
 
 export type UserCountOutputType = {
   projectUpdates: number
-  stageHistoryChanges: number
+  deliveryPhaseHistoryChanges: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projectUpdates?: boolean | UserCountOutputTypeCountProjectUpdatesArgs
-  stageHistoryChanges?: boolean | UserCountOutputTypeCountStageHistoryChangesArgs
+  deliveryPhaseHistoryChanges?: boolean | UserCountOutputTypeCountDeliveryPhaseHistoryChangesArgs
 }
 
 /**
@@ -955,8 +955,8 @@ export type UserCountOutputTypeCountProjectUpdatesArgs<ExtArgs extends runtime.T
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountStageHistoryChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProjectStageHistoryWhereInput
+export type UserCountOutputTypeCountDeliveryPhaseHistoryChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectDeliveryPhaseHistoryWhereInput
 }
 
 
@@ -975,7 +975,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   projectManager?: boolean | Prisma.User$projectManagerArgs<ExtArgs>
   businessPartner?: boolean | Prisma.User$businessPartnerArgs<ExtArgs>
   projectUpdates?: boolean | Prisma.User$projectUpdatesArgs<ExtArgs>
-  stageHistoryChanges?: boolean | Prisma.User$stageHistoryChangesArgs<ExtArgs>
+  deliveryPhaseHistoryChanges?: boolean | Prisma.User$deliveryPhaseHistoryChangesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1030,7 +1030,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   projectManager?: boolean | Prisma.User$projectManagerArgs<ExtArgs>
   businessPartner?: boolean | Prisma.User$businessPartnerArgs<ExtArgs>
   projectUpdates?: boolean | Prisma.User$projectUpdatesArgs<ExtArgs>
-  stageHistoryChanges?: boolean | Prisma.User$stageHistoryChangesArgs<ExtArgs>
+  deliveryPhaseHistoryChanges?: boolean | Prisma.User$deliveryPhaseHistoryChangesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1048,7 +1048,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     projectManager: Prisma.$ProjectManagerPayload<ExtArgs> | null
     businessPartner: Prisma.$BusinessPartnerPayload<ExtArgs> | null
     projectUpdates: Prisma.$ProjectUpdatePayload<ExtArgs>[]
-    stageHistoryChanges: Prisma.$ProjectStageHistoryPayload<ExtArgs>[]
+    deliveryPhaseHistoryChanges: Prisma.$ProjectDeliveryPhaseHistoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1459,7 +1459,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   projectManager<T extends Prisma.User$projectManagerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectManagerArgs<ExtArgs>>): Prisma.Prisma__ProjectManagerClient<runtime.Types.Result.GetResult<Prisma.$ProjectManagerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   businessPartner<T extends Prisma.User$businessPartnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$businessPartnerArgs<ExtArgs>>): Prisma.Prisma__BusinessPartnerClient<runtime.Types.Result.GetResult<Prisma.$BusinessPartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   projectUpdates<T extends Prisma.User$projectUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectUpdatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  stageHistoryChanges<T extends Prisma.User$stageHistoryChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stageHistoryChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectStageHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deliveryPhaseHistoryChanges<T extends Prisma.User$deliveryPhaseHistoryChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deliveryPhaseHistoryChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectDeliveryPhaseHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1963,27 +1963,27 @@ export type User$projectUpdatesArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * User.stageHistoryChanges
+ * User.deliveryPhaseHistoryChanges
  */
-export type User$stageHistoryChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$deliveryPhaseHistoryChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ProjectStageHistory
+   * Select specific fields to fetch from the ProjectDeliveryPhaseHistory
    */
-  select?: Prisma.ProjectStageHistorySelect<ExtArgs> | null
+  select?: Prisma.ProjectDeliveryPhaseHistorySelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ProjectStageHistory
+   * Omit specific fields from the ProjectDeliveryPhaseHistory
    */
-  omit?: Prisma.ProjectStageHistoryOmit<ExtArgs> | null
+  omit?: Prisma.ProjectDeliveryPhaseHistoryOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProjectStageHistoryInclude<ExtArgs> | null
-  where?: Prisma.ProjectStageHistoryWhereInput
-  orderBy?: Prisma.ProjectStageHistoryOrderByWithRelationInput | Prisma.ProjectStageHistoryOrderByWithRelationInput[]
-  cursor?: Prisma.ProjectStageHistoryWhereUniqueInput
+  include?: Prisma.ProjectDeliveryPhaseHistoryInclude<ExtArgs> | null
+  where?: Prisma.ProjectDeliveryPhaseHistoryWhereInput
+  orderBy?: Prisma.ProjectDeliveryPhaseHistoryOrderByWithRelationInput | Prisma.ProjectDeliveryPhaseHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectDeliveryPhaseHistoryWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProjectStageHistoryScalarFieldEnum | Prisma.ProjectStageHistoryScalarFieldEnum[]
+  distinct?: Prisma.ProjectDeliveryPhaseHistoryScalarFieldEnum | Prisma.ProjectDeliveryPhaseHistoryScalarFieldEnum[]
 }
 
 /**

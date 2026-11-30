@@ -247,38 +247,21 @@ export type EnumPrioritasWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPrioritasFilter<$PrismaModel>
 }
 
-export type EnumTahapKomiteFilter<$PrismaModel = never> = {
-  equals?: $Enums.TahapKomite | Prisma.EnumTahapKomiteFieldRefInput<$PrismaModel>
-  in?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel> | $Enums.TahapKomite
+export type EnumDeliveryPhaseFilter<$PrismaModel = never> = {
+  equals?: $Enums.DeliveryPhase | Prisma.EnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  in?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel> | $Enums.DeliveryPhase
 }
 
-export type EnumStatusTahapanFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusTahapan | Prisma.EnumStatusTahapanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel> | $Enums.StatusTahapan
-}
-
-export type EnumTahapKomiteWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TahapKomite | Prisma.EnumTahapKomiteFieldRefInput<$PrismaModel>
-  in?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTahapKomiteWithAggregatesFilter<$PrismaModel> | $Enums.TahapKomite
+export type EnumDeliveryPhaseWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DeliveryPhase | Prisma.EnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  in?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDeliveryPhaseWithAggregatesFilter<$PrismaModel> | $Enums.DeliveryPhase
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel>
-}
-
-export type EnumStatusTahapanWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusTahapan | Prisma.EnumStatusTahapanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusTahapanWithAggregatesFilter<$PrismaModel> | $Enums.StatusTahapan
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel>
 }
 
 export type JsonFilter<$PrismaModel = never> =
@@ -578,38 +561,21 @@ export type NestedEnumPrioritasWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPrioritasFilter<$PrismaModel>
 }
 
-export type NestedEnumTahapKomiteFilter<$PrismaModel = never> = {
-  equals?: $Enums.TahapKomite | Prisma.EnumTahapKomiteFieldRefInput<$PrismaModel>
-  in?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel> | $Enums.TahapKomite
+export type NestedEnumDeliveryPhaseFilter<$PrismaModel = never> = {
+  equals?: $Enums.DeliveryPhase | Prisma.EnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  in?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel> | $Enums.DeliveryPhase
 }
 
-export type NestedEnumStatusTahapanFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusTahapan | Prisma.EnumStatusTahapanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel> | $Enums.StatusTahapan
-}
-
-export type NestedEnumTahapKomiteWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TahapKomite | Prisma.EnumTahapKomiteFieldRefInput<$PrismaModel>
-  in?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TahapKomite[] | Prisma.ListEnumTahapKomiteFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTahapKomiteWithAggregatesFilter<$PrismaModel> | $Enums.TahapKomite
+export type NestedEnumDeliveryPhaseWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DeliveryPhase | Prisma.EnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  in?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DeliveryPhase[] | Prisma.ListEnumDeliveryPhaseFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDeliveryPhaseWithAggregatesFilter<$PrismaModel> | $Enums.DeliveryPhase
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTahapKomiteFilter<$PrismaModel>
-}
-
-export type NestedEnumStatusTahapanWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusTahapan | Prisma.EnumStatusTahapanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusTahapan[] | Prisma.ListEnumStatusTahapanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusTahapanWithAggregatesFilter<$PrismaModel> | $Enums.StatusTahapan
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumStatusTahapanFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDeliveryPhaseFilter<$PrismaModel>
 }
 
 export type NestedJsonFilter<$PrismaModel = never> =

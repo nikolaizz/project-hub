@@ -1,12 +1,13 @@
 import prisma from "../src/lib/prisma.js";
-import { buildStages } from "../src/lib/stages.js";
+import { buildDeliveryPhases } from "../src/lib/deliveryPhases.js";
 
 async function main() {
   // Bersihkan data agar seed bisa dijalankan ulang; hapus tabel anak sebelum induknya
   // karena data anak memiliki relasi foreign key ke project dan data master.
   await prisma.document.deleteMany();
   await prisma.projectUpdate.deleteMany();
-  await prisma.projectStage.deleteMany();
+  await prisma.projectDeliveryPhaseHistory.deleteMany();
+  await prisma.projectDeliveryPhase.deleteMany();
   await prisma.project.deleteMany();
   await prisma.projectManager.deleteMany();
   await prisma.businessPartner.deleteMany();
@@ -41,12 +42,12 @@ async function main() {
       ownerPic: "Budi Santoso",
       tanggalProject: new Date("2026-09-01"),
       targetGoLive: new Date("2026-12-20"),
-      status: "ON_PROGRESS",
+      status: "DETAILING_REQUIREMENT_DESIGN",
       prioritas: "HIGH",
-      stages: {
-        create: buildStages([
-          { tahap: "PRA_KOMITE", tanggalRencana: new Date("2026-09-12"), status: "SELESAI" },
-          { tahap: "KOMITE_TI_B", tanggalRencana: new Date("2026-10-20"), status: "ON_PROGRESS", catatan: "Menunggu finalisasi dokumen." },
+      deliveryPhases: {
+        create: buildDeliveryPhases([
+          { phase: "ARCHITECTURE_REVIEW_FORUM", tanggalRencana: new Date("2026-09-12"), tanggalRealisasi: new Date("2026-09-13") },
+          { phase: "DETAILING_REQUIREMENT_DESIGN", tanggalRencana: new Date("2026-10-20"), catatan: "Menunggu finalisasi dokumen." },
         ]),
       },
     },
@@ -65,10 +66,10 @@ async function main() {
       ownerPic: "Dewi Lestari",
       tanggalProject: new Date("2026-10-05"),
       targetGoLive: new Date("2027-03-31"),
-      status: "INISIASI",
+      status: "ARCHITECTURE_REVIEW_FORUM",
       prioritas: "MEDIUM",
-      stages: {
-        create: buildStages(), 
+      deliveryPhases: {
+        create: buildDeliveryPhases(),
       },
     },
   });
@@ -86,9 +87,9 @@ async function main() {
       ownerPic: "Rizky Aditya",
       tanggalProject: new Date("2026-07-15"),
       targetGoLive: new Date("2027-01-30"),
-      status: "ON_HOLD",
+      status: "ARCHITECTURE_REVIEW_FORUM",
       prioritas: "LOW",
-      stages: { create: buildStages() },
+      deliveryPhases: { create: buildDeliveryPhases() },
     },
   });
 
@@ -105,9 +106,9 @@ async function main() {
       ownerPic: "Sari Wulandari",
       tanggalProject: new Date("2026-08-10"),
       targetGoLive: new Date("2027-02-15"),
-      status: "PENDING",
+      status: "ARCHITECTURE_REVIEW_FORUM",
       prioritas: "MEDIUM",
-      stages: { create: buildStages() },
+      deliveryPhases: { create: buildDeliveryPhases() },
     },
   });
 
@@ -118,7 +119,7 @@ async function main() {
         projectId: hcms.id,
         tanggal: new Date("2026-10-12"),
         tanggalInput: new Date("2026-10-13T10:30:00+07:00"),
-        status: "ON_PROGRESS",
+        status: "DETAILING_REQUIREMENT_DESIGN",
         aktivitas: "Analisa data tenaga kerja",
         kendala: null,
         nextAction: "Lanjut analisa",
@@ -128,7 +129,7 @@ async function main() {
         projectId: hcms.id,
         tanggal: new Date("2026-10-13"),
         tanggalInput: new Date("2026-10-14T11:00:00+07:00"),
-        status: "ON_PROGRESS",
+        status: "DETAILING_REQUIREMENT_DESIGN",
         aktivitas: "Refine benefit assumption",
         kendala: "Menunggu masukan dari tim Finance",
         nextAction: "Review dengan Finance",

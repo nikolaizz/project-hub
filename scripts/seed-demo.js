@@ -77,10 +77,6 @@ async function main() {
 
     const actorIds = new Map();
     for (const [nama, account] of Object.entries(demoActors)) actorIds.set(nama, await getOrCreateActor(tx, nama, account));
-    const optionalStageActors = new Map();
-    const nikola = await tx.user.findMany({ where: { nama: "Nikola" }, select: { id: true } });
-    if (nikola.length === 1) optionalStageActors.set("Nikola", nikola[0].id);
-
     for (const project of demoProjects) {
       const existing = existingProjects.find(({ nama }) => nama === project.nama);
       const lastUpdate = project.updates.at(-1);
@@ -107,24 +103,24 @@ async function main() {
         : await tx.project.create({ data });
 
       await tx.projectUpdate.deleteMany({ where: { projectId: saved.id } });
-      await tx.projectStage.deleteMany({ where: { projectId: saved.id } });
-      await tx.projectStageHistory.deleteMany({ where: { projectId: saved.id } });
-      await tx.projectStage.createMany({ data: project.stages.map((item) => ({
+      await tx.projectDeliveryPhase.deleteMany({ where: { projectId: saved.id } });
+      await tx.projectDeliveryPhaseHistory.deleteMany({ where: { projectId: saved.id } });
+      await tx.projectDeliveryPhase.createMany({ data: project.deliveryPhases.map((item) => ({
         projectId: saved.id,
-        tahap: item.tahap,
-        status: item.status,
+        phase: item.phase,
         tanggalRencana: asDate(item.tanggalRencana),
+        tanggalRealisasi: asDate(item.tanggalRealisasi),
         catatan: item.catatan,
       })) });
-      if (project.stageHistory.length) {
-        await tx.projectStageHistory.createMany({ data: project.stageHistory.map((item) => ({
+      if (project.deliveryPhaseHistory.length) {
+        await tx.projectDeliveryPhaseHistory.createMany({ data: project.deliveryPhaseHistory.map((item) => ({
           projectId: saved.id,
-          tahap: item.tahap,
+          phase: item.phase,
           changedAt: asDateTime(item.changedAt),
-          status: item.status,
           tanggalRencana: asDate(item.tanggalRencana),
+          tanggalRealisasi: asDate(item.tanggalRealisasi),
           catatan: item.catatan,
-          modifiedById: item.updatedBy ? (actorIds.get(item.updatedBy) ?? optionalStageActors.get(item.updatedBy) ?? null) : null,
+          modifiedById: item.updatedBy ? (actorIds.get(item.updatedBy) ?? null) : null,
         })) });
       }
       await tx.projectUpdate.createMany({ data: project.updates.map((item) => ({

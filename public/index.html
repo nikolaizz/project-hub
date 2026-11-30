@@ -87,12 +87,6 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.b-DRAFT{background:#778198;color:#000}
-.b-INISIASI{background:#a2aabe;color:#000}
-.b-ON_PROGRESS{background:#1b5fd6;color:#fff}
-.b-PENDING{background:#d18b00;color:#000}
-.b-ON_HOLD{background:#c43d32;color:#fff}
-.b-SELESAI{background:#157347;color:#fff}
 tr.docs td{background:#f7f9fd}
 tr.project-detail td{background:#f7f9fd}
 .project-detail dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
@@ -102,10 +96,10 @@ tr.project-detail td{background:#f7f9fd}
 .project-detail ul{margin:0;padding-left:20px}
 .project-detail .muted{color:var(--muted)}
 .empty{color:var(--muted);padding:12px 0}
-.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.stage{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fafbfe}
-.stage h3{margin:0;font-size:15px;color:var(--navy)}
-.stage textarea{min-height:64px}
+.delivery-phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.delivery-phase{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fafbfe}
+.delivery-phase h3{margin:0;font-size:15px;color:var(--navy)}
+.delivery-phase textarea{min-height:64px}
 .b-HIGH{background:var(--bad-bg);color:var(--bad)}
 .b-MEDIUM{background:var(--warn-bg);color:var(--warn)}
 .b-LOW{background:#e9ebf2;color:#444c63}
@@ -165,11 +159,11 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 .chart-legend{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:12.5px}
 .chart-legend li{display:flex;align-items:center;gap:7px}
 .legend-dot{width:10px;height:10px;border-radius:50%;flex:none}
-.stage-chart{display:grid;gap:13px}
-.stage-chart-row{display:grid;grid-template-columns:100px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12px}
-.stage-chart-name{font-weight:600}
-.stage-bar{height:20px;background:#eef1f7;border-radius:4px;display:flex;overflow:hidden}
-.stage-segment{height:100%;min-width:0}
+.phase-chart{display:grid;gap:10px}
+.phase-chart-row{display:grid;grid-template-columns:minmax(145px,220px) minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12px}
+.phase-chart-name{font-weight:600}
+.phase-bar{height:16px;background:#eef1f7;border-radius:4px;overflow:hidden}
+.phase-bar-fill{height:100%;background:#1b5fd6}
 .priority-list{margin:0;padding-left:22px;display:grid;gap:11px}
 .priority-list li{padding-left:2px}
 .priority-name{display:block;font-weight:600;overflow-wrap:anywhere}
@@ -201,7 +195,7 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 .login-wrap{max-width:420px;margin:10vh auto;padding:24px}
 @media(max-width:1150px){.dashboard-charts{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-panel:last-child{grid-column:1/-1}}
 @media(max-width:850px){.dashboard-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-charts{grid-template-columns:minmax(0,1fr)}.dashboard-panel:last-child{grid-column:auto}.dashboard-filter-actions{justify-content:stretch}.dashboard-filter-actions button{flex:1}.stage-chart-row{grid-template-columns:84px minmax(0,1fr) 24px}}
+@media(max-width:620px){.dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-charts{grid-template-columns:minmax(0,1fr)}.dashboard-panel:last-child{grid-column:auto}.dashboard-filter-actions{justify-content:stretch}.dashboard-filter-actions button{flex:1}.phase-chart-row{grid-template-columns:minmax(105px,150px) minmax(0,1fr) 24px}}
 </style>
 </head>
 <body>
@@ -258,21 +252,21 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
       <div class="dashboard-stack">
         <div class="card">
           <div class="head">
-            <div><h1 id="dashboardTitle">Dashboard Monitoring</h1><p class="hint">Ringkasan status project dan tahapan komite.</p></div>
+            <div><h1 id="dashboardTitle">Dashboard Monitoring</h1><p class="hint">Ringkasan status project dan SDLC Delivery Phase.</p></div>
             <button type="button" id="btnDashboardRefresh">Muat ulang</button>
           </div>
           <div id="dashboardMessage" aria-live="polite"></div>
           <div id="dashboardSummary" class="dashboard-summary"><p class="empty">Memuat ringkasan...</p></div>
           <div class="dashboard-charts" style="margin-top:14px">
             <section class="dashboard-panel" aria-labelledby="statusChartTitle"><h2 id="statusChartTitle">Status Project</h2><div id="dashboardStatusChart"><p class="empty">Memuat grafik...</p></div></section>
-            <section class="dashboard-panel" aria-labelledby="stageChartTitle"><h2 id="stageChartTitle">Tahapan Komite</h2><div id="dashboardStageChart"><p class="empty">Memuat grafik...</p></div></section>
+            <section class="dashboard-panel" aria-labelledby="deliveryPhaseChartTitle"><h2 id="deliveryPhaseChartTitle">Distribusi SDLC Delivery Phase</h2><div id="dashboardPhaseChart"><p class="empty">Memuat grafik...</p></div></section>
             <section class="dashboard-panel" aria-labelledby="priorityTitle"><h2 id="priorityTitle">5 Project Prioritas Tertinggi</h2><div id="dashboardPriorities"><p class="empty">Memuat project...</p></div></section>
           </div>
         </div>
 
         <section class="card" aria-labelledby="aiSummaryTitle">
           <div class="head ai-summary-head">
-            <div><h2 id="aiSummaryTitle">AI Summary</h2><p class="hint">DeepSeek akan menerima seluruh field project dan riwayat teks, termasuk nama, PIC, deskripsi, update, kendala, catatan tahapan, nama/ID/role pencatat, serta metadata dokumen.</p></div>
+            <div><h2 id="aiSummaryTitle">AI Summary</h2><p class="hint">DeepSeek akan menerima seluruh field project dan riwayat teks, termasuk nama, PIC, deskripsi, update, kendala, catatan Delivery Phase, nama/ID/role pencatat, serta metadata dokumen.</p></div>
             <button type="button" id="btnAiSummary">Buat AI Summary</button>
           </div>
           <div id="aiSummaryStatus" role="status" aria-live="polite"></div>
@@ -281,11 +275,11 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 
         <section class="card" aria-labelledby="dashboardChatTitle" hidden>
           <h2 id="dashboardChatTitle">Tanya Dashboard</h2>
-          <p class="hint">Tanyakan status, tahap komite, prioritas, PM/BP, developer, update terakhir, atau project yang belum diupdate. Percakapan hanya tersimpan selama halaman ini terbuka.</p>
+          <p class="hint">Tanyakan status, SDLC Delivery Phase, prioritas, PM/BP, developer, update terakhir, atau project yang belum diupdate. Percakapan hanya tersimpan selama halaman ini terbuka.</p>
           <div id="dashboardChatMessages" class="dashboard-chat-messages" role="log" aria-label="Percakapan chatbot dashboard" aria-live="polite" aria-relevant="additions text"><div class="dashboard-chat-message assistant"><p>Apa yang ingin Anda ketahui tentang data project?</p></div></div>
           <div class="dashboard-chat-suggestions" aria-label="Contoh pertanyaan">
-            <button type="button" data-chat-question="Ada berapa project yang sedang On Progress?">Jumlah On Progress</button>
-            <button type="button" data-chat-question="Project apa yang saat ini berada di Komite TI B?">Project di Komite TI B</button>
+            <button type="button" data-chat-question="Ada berapa project yang berada pada Development?">Jumlah Development</button>
+            <button type="button" data-chat-question="Project apa yang saat ini berada pada Development?">Project pada Development</button>
             <button type="button" data-chat-question="Project mana yang prioritas High dan belum selesai?">Prioritas High belum selesai</button>
             <button type="button" data-chat-question="Apa update terakhir Cloud Migration?">Update Cloud Migration</button>
             <button type="button" data-chat-question="Project mana yang belum diupdate?">Project belum diupdate</button>
@@ -303,7 +297,7 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
           <form id="dashboardFilterForm" class="dashboard-filters">
             <div><label for="dashboardSearch">Nama atau kode project</label><input id="dashboardSearch" name="search" type="search" placeholder="Cari project"></div>
             <div><label for="dashboardStatus">Status Project</label><select id="dashboardStatus" name="status"></select></div>
-            <div><label for="dashboardStage">Tahapan Komite</label><select id="dashboardStage" name="tahap"></select></div>
+            <div><label for="dashboardPhase">SDLC Delivery Phase</label><select id="dashboardPhase" name="phase"></select></div>
             <div><label for="dashboardPm">Project Manager</label><select id="dashboardPm" name="pmId"></select></div>
             <div><label for="dashboardBp">Business Partner</label><select id="dashboardBp" name="bpId"></select></div>
             <div><label for="dashboardPriority">Prioritas</label><select id="dashboardPriority" name="prioritas"></select></div>
@@ -317,7 +311,7 @@ button.wa-copy{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 
         <section class="card" aria-labelledby="staleTitle">
           <h2 id="staleTitle">Project Belum Diupdate</h2>
-          <p class="hint">Project aktif tanpa update progress selama 24 jam atau lebih. Project Draft dan Selesai tidak ditampilkan.</p>
+          <p class="hint">Project yang belum selesai tanpa update progress selama 24 jam atau lebih.</p>
           <div id="dashboardStaleProjects" class="tablewrap"><p class="empty">Memuat project...</p></div>
         </section>
       </div>
@@ -410,19 +404,35 @@ let authState = { token: sessionStorage.getItem("token"), user: null };
 const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_FILES = 10;
 const ALLOWED = [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".jpg", ".jpeg", ".png"];
-const STEPS = ["Jenis Project", "Informasi Project", "Tahapan & Dokumen", "Review"];
-const STATUS_LABEL = { DRAFT: "Draft", INISIASI: "Inisiasi", ON_PROGRESS: "On progress", PENDING: "Pending", ON_HOLD: "On hold", SELESAI: "Selesai" };
+const STEPS = ["Jenis Project", "Informasi Project", "Delivery Phase & Dokumen", "Review"];
 const KATEGORI_LABEL = { FS: "FS", CR_FORM: "CR Form", AIR_FORM: "AIR Form", IC_FORM: "IC Form", SC_FORM: "SC Form" };
 const JENIS_LABEL = { NEW: "Project baru", ADDENDUM: "Addendum" };
 const PRIORITAS_LABEL = { LOW: "Low", MEDIUM: "Medium", HIGH: "High" };
-const TAHAP_LABEL = { PRA_KOMITE: "Pra Komite", KOMITE_TI_B: "Komite TI B", KOMITE_TI_A: "Komite TI A" };
-const TAHAP_ORDER = Object.keys(TAHAP_LABEL);
-const STATUS_TAHAP_LABEL = { PLANNED: "Planned", ON_PROGRESS: "On Progress", SELESAI: "Selesai" };
-const STATUS_TAHAPAN = Object.keys(STATUS_TAHAP_LABEL);
+const DELIVERY_PHASE_LABEL = {
+  ARCHITECTURE_REVIEW_FORUM: "Architecture Review Forum (ARF)",
+  DETAILING_REQUIREMENT_DESIGN: "Detailing Requirement & Design",
+  DEVELOPMENT: "Development",
+  TESTING_CONTROL_BOARD: "Testing Control Board (TCB)",
+  TESTING: "Testing",
+  SECURITY_TEST: "Security Test",
+  INFRASTRUCTURE_PREPARATION: "Infrastructure Preparation",
+  DEPLOYMENT_PREPARATION: "Deployment Preparation",
+  RELEASE_CONTROL_BOARD: "Release Control Board (RCB)",
+  DEPLOYMENT: "Deployment",
+  PRODUCTION_TRIAL_RUN: "Production Trial Run (PTR)",
+  LIVE_IMPLEMENTATION: "Live Implementation",
+};
+const LEGACY_STATUS_LABEL = { DRAFT: "Draft", INISIASI: "Inisiasi", ON_PROGRESS: "On Progress", PENDING: "Pending", ON_HOLD: "On Hold" };
+const STATUS_LABEL = { ...DELIVERY_PHASE_LABEL, SELESAI: "Selesai", ...LEGACY_STATUS_LABEL };
+const DELIVERY_PHASE_ORDER = Object.keys(DELIVERY_PHASE_LABEL);
+const DELIVERY_PHASE_STATUS = [...DELIVERY_PHASE_ORDER, "SELESAI"];
+const DASHBOARD_STATUS_COLORS = Object.fromEntries(DELIVERY_PHASE_STATUS.map((status, index) => [status, ["#1b5fd6", "#157347", "#087e8b", "#8a5a00", "#6c50a7", "#c43d32", "#3e78a5", "#8a5a00", "#287a66", "#a34f28", "#475569", "#135a8a", "#157347"][index]]));
+const statusText = (status) => STATUS_LABEL[status] || status;
+const statusBadge = (status) => `<span class="badge" style="background:${DASHBOARD_STATUS_COLORS[status] || "#778198"};color:#fff">${esc(statusText(status))}</span>`;
 const UNIT_KERJA_DEVELOPER = ["ADV", "RDL", "WDL", "DMA"];
-function newStages() {
+function newDeliveryPhases() {
   const o = {};
-  TAHAP_ORDER.forEach((t) => { o[t] = { tanggalRencana: "", status: "PLANNED", catatan: "" }; });
+  DELIVERY_PHASE_ORDER.forEach((phase) => { o[phase] = { tanggalRencana: "", tanggalRealisasi: "", catatan: "" }; });
   return o;
 }
 
@@ -432,7 +442,7 @@ const fmtSize = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.m
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 function newForm() {
-  return { kategori: "", kodeProject: "", nama: "", deskripsi: "", pmId: "", bpId: "", unitId: "", unitKerjaDeveloper: [], prioritas: "MEDIUM", ownerPic: "", tanggalProject: today(), targetGoLive: "", status: "INISIASI" };
+  return { kategori: "", kodeProject: "", nama: "", deskripsi: "", pmId: "", bpId: "", unitId: "", unitKerjaDeveloper: [], prioritas: "MEDIUM", ownerPic: "", tanggalProject: today(), targetGoLive: "" };
 }
 const FIELDS = Object.keys(newForm());
 
@@ -441,7 +451,7 @@ let busy = false;
 const dashboardState = { page: 1, limit: 10 };
 const dashboardChatState = { pending: false };
 let hasSavedAiSummary = false;
-const state = { step: 0, jenis: null, form: newForm(), stages: newStages(), files: [], errors: {}, createdId: null, createdNama: "", done: false };
+const state = { step: 0, jenis: null, form: newForm(), deliveryPhases: newDeliveryPhases(), files: [], errors: {}, createdId: null, createdNama: "", done: false };
 
 // Tampilkan satu halaman menu dan tandai pilihan aktif pada sidebar.
 document.querySelector(".side-nav").addEventListener("click", (e) => {
@@ -483,7 +493,7 @@ function canEditProject(p) { return authState.user?.role === "ADMIN" || authStat
 function showLogin() {
   authState = { token: null, user: null }; sessionStorage.removeItem("token");
   $("#loginPage").hidden = false; $("#appLayout").hidden = true; $("#btnLogout").hidden = true; $("#btnChangePassword").hidden = true; $("#accountName").textContent = "";
-  Object.assign(state, { step: 0, jenis: null, form: newForm(), stages: newStages(), files: [], errors: {}, createdId: null, createdNama: "", done: false });
+  Object.assign(state, { step: 0, jenis: null, form: newForm(), deliveryPhases: newDeliveryPhases(), files: [], errors: {}, createdId: null, createdNama: "", done: false });
   daily.blocks = [newBlock()]; daily.locked = false; daily.text = ""; daily.previewText = "";
 }
 function showApp(user) {
@@ -564,7 +574,6 @@ function stepJenis() {
 
 function stepInfo() {
   const kat = `<select id="f-kategori" data-f="kategori"><option value="">Pilih kategori</option>${master.enums.kategori.map((k) => `<option value="${k}">${esc(KATEGORI_LABEL[k] || k)}</option>`).join("")}</select>`;
-  const status = `<select id="f-status" data-f="status">${master.enums.status.map((s) => `<option value="${s}">${esc(STATUS_LABEL[s] || s)}</option>`).join("")}</select>`;
   const prio = `<select id="f-prioritas" data-f="prioritas">${Object.entries(PRIORITAS_LABEL).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>`;
   const hint = state.jenis === "ADDENDUM" ? "Wajib diisi untuk Addendum." : "Boleh dikosongkan untuk project baru.";
   const kode = `<div class="row"><input id="f-kodeProject" data-f="kodeProject" autocomplete="off"><button type="button" id="btnCheck">Cek kode</button></div><div class="hint" id="codeResult">${hint}</div>`;
@@ -581,23 +590,22 @@ function stepInfo() {
     ${fld("ownerPic", "Owner / PIC", `<input id="f-ownerPic" data-f="ownerPic">`)}
     ${fld("tanggalProject", "Tanggal Project", `<input id="f-tanggalProject" data-f="tanggalProject" type="date">`)}
     ${fld("targetGoLive", "Target Go Live", `<input id="f-targetGoLive" data-f="targetGoLive" type="date">`)}
-    ${fld("status", "Status Awal", status)}
+    <div><label>Status (otomatis)</label><input class="ro" data-status-auto readonly tabindex="-1" value="${esc(STATUS_LABEL[currentDeliveryPhase({ deliveryPhases: DELIVERY_PHASE_ORDER.map((phase) => ({ phase, tanggalRealisasi: state.deliveryPhases[phase].tanggalRealisasi })) })])}"><small class="hint">Mengikuti fase pertama yang belum memiliki tanggal realisasi.</small></div>
   </div>`;
 }
 
-function stageCard(t, i) {
-  const k = (f) => `stages.${i}.${f}`;
-  const opts = Object.entries(STATUS_TAHAP_LABEL).map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
-  return `<div class="stage"><h3>${TAHAP_LABEL[t]}</h3>
-    <div><label for="s-${t}-tanggalRencana">Tanggal Rencana</label><input id="s-${t}-tanggalRencana" type="date" data-stage="${t}" data-sf="tanggalRencana" data-ekey="${k("tanggalRencana")}"><div class="err" data-err="${k("tanggalRencana")}"></div></div>
-    <div><label for="s-${t}-status">Status</label><select id="s-${t}-status" data-stage="${t}" data-sf="status" data-ekey="${k("status")}">${opts}</select><div class="err" data-err="${k("status")}"></div></div>
-    <div><label for="s-${t}-catatan">Catatan</label><textarea id="s-${t}-catatan" maxlength="500" data-stage="${t}" data-sf="catatan" data-ekey="${k("catatan")}"></textarea><div class="err" data-err="${k("catatan")}"></div></div>
+function deliveryPhaseCard(phase, i) {
+  const key = (field) => `deliveryPhases.${i}.${field}`;
+  return `<div class="delivery-phase"><h3>${DELIVERY_PHASE_LABEL[phase]}</h3>
+    <div><label for="phase-${phase}-tanggalRencana">Tanggal Rencana</label><input id="phase-${phase}-tanggalRencana" type="date" data-phase="${phase}" data-pf="tanggalRencana" data-ekey="${key("tanggalRencana")}"><div class="err" data-err="${key("tanggalRencana")}"></div></div>
+    <div><label for="phase-${phase}-tanggalRealisasi">Tanggal Realisasi</label><input id="phase-${phase}-tanggalRealisasi" type="date" data-phase="${phase}" data-pf="tanggalRealisasi" data-ekey="${key("tanggalRealisasi")}"><div class="err" data-err="${key("tanggalRealisasi")}"></div></div>
+    <div><label for="phase-${phase}-catatan">Catatan</label><textarea id="phase-${phase}-catatan" maxlength="500" data-phase="${phase}" data-pf="catatan" data-ekey="${key("catatan")}"></textarea><div class="err" data-err="${key("catatan")}"></div></div>
   </div>`;
 }
 
 function stepDocs() {
   const list = state.files.map((f, i) => `<li><span class="nm">${esc(f.name)} <small>(${fmtSize(f.size)})</small></span><button type="button" class="small danger" data-rm="${i}">Hapus</button></li>`).join("");
-  return `<h2>Informasi Tahapan Komite</h2><div class="stages">${TAHAP_ORDER.map(stageCard).join("")}</div>
+  return `<h2>Informasi SDLC Delivery Phase</h2><div class="delivery-phases">${DELIVERY_PHASE_ORDER.map(deliveryPhaseCard).join("")}</div>
     <h2 style="margin-top:24px">Dokumen Pendukung <small style="font-weight:400;color:var(--muted)">(opsional)</small></h2>
     <label class="drop" id="drop"><input type="file" id="fileInput" multiple accept="${ALLOWED.join(",")}" hidden>
       Klik atau seret file ke sini
@@ -613,17 +621,17 @@ function stepReview() {
     ["Kode Project", f.kodeProject.trim() || "-"], ["Nama", f.nama], ["Deskripsi", f.deskripsi],
     ["PM", nameOf(master.pm, f.pmId)], ["BP", nameOf(master.bp, f.bpId)], ["Unit Pengusul", nameOf(master.units, f.unitId)], ["Unit Kerja/Developer", f.unitKerjaDeveloper.join(", ") || "-"],
     ["Owner / PIC", f.ownerPic], ["Tanggal Project", f.tanggalProject], ["Target Go Live", f.targetGoLive || "-"],
-    ["Status Awal", STATUS_LABEL[f.status] || f.status],
+    ["Status (otomatis)", STATUS_LABEL[currentDeliveryPhase({ deliveryPhases: DELIVERY_PHASE_ORDER.map((phase) => ({ phase, tanggalRealisasi: state.deliveryPhases[phase].tanggalRealisasi })) })]],
     ["Prioritas", PRIORITAS_LABEL[f.prioritas] || f.prioritas],
     ["Dokumen", state.files.length ? state.files.map((x) => x.name).join(", ") : "Tidak ada"],
   ];
-  const stageRows = TAHAP_ORDER.map((t) => {
-    const x = state.stages[t];
-    return `<tr><td>${TAHAP_LABEL[t]}</td><td>${esc(x.tanggalRencana || "-")}</td><td>${esc(STATUS_TAHAP_LABEL[x.status] || x.status)}</td><td>${esc(x.catatan.trim() || "-")}</td></tr>`;
+  const phaseRows = DELIVERY_PHASE_ORDER.map((phase) => {
+    const value = state.deliveryPhases[phase];
+    return `<tr><td>${DELIVERY_PHASE_LABEL[phase]}</td><td>${esc(value.tanggalRencana || "-")}</td><td>${esc(value.tanggalRealisasi || "-")}</td><td>${esc(value.catatan.trim() || "-")}</td></tr>`;
   }).join("");
   return `<h2>Review Data</h2><dl class="rev">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-    <h3 style="margin:20px 0 8px;font-size:15px">Tahapan Komite</h3>
-    <div class="tablewrap"><table><thead><tr><th>Tahapan Komite</th><th>Tanggal Rencana</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${stageRows}</tbody></table></div>`;
+    <h3 style="margin:20px 0 8px;font-size:15px">SDLC Delivery Phase</h3>
+    <div class="tablewrap"><table><thead><tr><th>Delivery Phase</th><th>Tanggal Rencana</th><th>Tanggal Realisasi</th><th>Catatan</th></tr></thead><tbody>${phaseRows}</tbody></table></div>`;
 }
 
 function successHtml() {
@@ -655,7 +663,7 @@ function render() {
     if (el.multiple) [...el.options].forEach((option) => { option.selected = state.form[el.dataset.f].includes(option.value); });
     else el.value = state.form[el.dataset.f];
   });
-  p.querySelectorAll("[data-stage]").forEach((el) => { el.value = state.stages[el.dataset.stage][el.dataset.sf]; });
+  p.querySelectorAll("[data-phase]").forEach((el) => { el.value = state.deliveryPhases[el.dataset.phase][el.dataset.pf]; });
   p.querySelectorAll("[data-err]").forEach((el) => {
     const m = state.errors[el.dataset.err];
     el.textContent = m || "";
@@ -686,10 +694,10 @@ function payload() {
   return {
     kategori: f.kategori, jenis: state.jenis, kodeProject: f.kodeProject.trim(), nama: f.nama.trim(),
     deskripsi: f.deskripsi.trim(), pmId: f.pmId, bpId: f.bpId, unitId: f.unitId, unitKerjaDeveloper: f.unitKerjaDeveloper, ownerPic: f.ownerPic.trim(),
-    tanggalProject: f.tanggalProject, targetGoLive: f.targetGoLive || null, status: f.status, prioritas: f.prioritas,
-    stages: TAHAP_ORDER.map((t) => {
-      const x = state.stages[t];
-      return { tahap: t, tanggalRencana: x.tanggalRencana || null, status: x.status, catatan: x.catatan.trim() || null };
+    tanggalProject: f.tanggalProject, targetGoLive: f.targetGoLive || null, prioritas: f.prioritas,
+    deliveryPhases: DELIVERY_PHASE_ORDER.map((phase) => {
+      const value = state.deliveryPhases[phase];
+      return { phase, tanggalRencana: value.tanggalRencana || null, tanggalRealisasi: value.tanggalRealisasi || null, catatan: value.catatan.trim() || null };
     }),
   };
 }
@@ -745,13 +753,13 @@ async function submit() {
 
 function handleSubmitError(e) {
   if (state.createdId) {
-    setAlert("warn", `Project sudah tersimpan (ID ${state.createdId}), tetapi dokumen gagal diunggah: ${e.message}. Kembali ke langkah Tahapan & dokumen untuk memperbaiki file, lalu coba unggah ulang.`);
+    setAlert("warn", `Project sudah tersimpan (ID ${state.createdId}), tetapi dokumen gagal diunggah: ${e.message}. Kembali ke langkah Delivery Phase & dokumen untuk memperbaiki file, lalu coba unggah ulang.`);
     loadProjects();
     return;
   }
   if (e.status === 400 && e.errors && e.errors.length) {
     const errs = {}, other = [];
-    for (const x of e.errors) { if (FIELDS.includes(x.field) || x.field.startsWith("stages.")) errs[x.field] = x.message; else other.push(x.message); }
+    for (const x of e.errors) { if (FIELDS.includes(x.field) || x.field.startsWith("deliveryPhases.")) errs[x.field] = x.message; else other.push(x.message); }
     state.errors = errs;
     state.step = Object.keys(errs).some((k) => FIELDS.includes(k)) ? 1 : (Object.keys(errs).length ? 2 : 1);
     render();
@@ -764,7 +772,7 @@ function handleSubmitError(e) {
 }
 
 function resetAll() {
-  Object.assign(state, { step: 0, jenis: null, form: newForm(), stages: newStages(), files: [], errors: {}, createdId: null, createdNama: "", done: false });
+  Object.assign(state, { step: 0, jenis: null, form: newForm(), deliveryPhases: newDeliveryPhases(), files: [], errors: {}, createdId: null, createdNama: "", done: false });
   clearAlert(); render();
 }
 
@@ -784,9 +792,11 @@ $("#btnBack").onclick = () => { clearAlert(); state.step -= 1; render(); };
 
 const panel = $("#panel");
 panel.addEventListener("input", (e) => {
-  const st = e.target.dataset.stage;
-  if (st) {
-    state.stages[st][e.target.dataset.sf] = e.target.value;
+  const phase = e.target.dataset.phase;
+  if (phase) {
+    state.deliveryPhases[phase][e.target.dataset.pf] = e.target.value;
+    const autoStatus = $(`[data-status-auto]`, panel);
+    if (autoStatus) autoStatus.value = STATUS_LABEL[currentDeliveryPhase({ deliveryPhases: DELIVERY_PHASE_ORDER.map((item) => ({ phase: item, tanggalRealisasi: state.deliveryPhases[item].tanggalRealisasi })) })];
     const k = e.target.dataset.ekey;
     if (state.errors[k]) {
       delete state.errors[k];
@@ -845,18 +855,15 @@ function fmtDateTime(value) {
   return `${esc(tgl)}, <strong>${esc(jam)}</strong>`;
 }
 
-const DASHBOARD_STATUS_COLORS = { DRAFT: "#778198", INISIASI: "#a2aabe", ON_PROGRESS: "#1b5fd6", PENDING: "#d18b00", ON_HOLD: "#c43d32", SELESAI: "#157347" };
-const STAGE_STATUS_COLORS = { PLANNED: "#778198", ON_PROGRESS: "#1b5fd6", SELESAI: "#157347" };
-const DASHBOARD_STAGE_STATUS_LABEL = { PLANNED: "Belum Dimulai", ON_PROGRESS: "On Progress", SELESAI: "Selesai" };
-const currentCommitteeStage = (project) => {
-  const stages = Object.fromEntries((project.stages || []).map((stage) => [stage.tahap, stage]));
-  const current = TAHAP_ORDER.find((tahap) => stages[tahap]?.status !== "SELESAI");
-  return current ? TAHAP_LABEL[current] : "SELESAI";
+const currentDeliveryPhase = (project) => {
+  const completed = new Set((project.deliveryPhases || []).filter((phase) => phase.tanggalRealisasi).map((phase) => phase.phase));
+  const current = DELIVERY_PHASE_ORDER.find((phase) => !completed.has(phase));
+  return current ? DELIVERY_PHASE_LABEL[current] : "SELESAI";
 };
 
 function dashboardFiltersInit() {
-  $("#dashboardStatus").innerHTML = `<option value="">Semua status</option>${Object.entries(STATUS_LABEL).map(([value, label]) => `<option value="${value}">${esc(label)}</option>`).join("")}`;
-  $("#dashboardStage").innerHTML = `<option value="">Semua tahapan</option>${TAHAP_ORDER.map((value) => `<option value="${value}">${esc(TAHAP_LABEL[value])}</option>`).join("")}<option value="SELESAI">Selesai</option>`;
+  $("#dashboardStatus").innerHTML = `<option value="">Semua status</option>${DELIVERY_PHASE_STATUS.map((value) => `<option value="${value}">${esc(STATUS_LABEL[value])}</option>`).join("")}`;
+  $("#dashboardPhase").innerHTML = `<option value="">Semua Delivery Phase</option>${DELIVERY_PHASE_ORDER.map((value) => `<option value="${value}">${esc(DELIVERY_PHASE_LABEL[value])}</option>`).join("")}<option value="SELESAI">Selesai</option>`;
   $("#dashboardPriority").innerHTML = `<option value="">Semua prioritas</option>${Object.entries(PRIORITAS_LABEL).map(([value, label]) => `<option value="${value}">${esc(label)}</option>`).join("")}`;
   $("#dashboardDeveloper").innerHTML = `<option value="">Semua unit kerja</option>${UNIT_KERJA_DEVELOPER.map((unit) => `<option value="${unit}">${unit}</option>`).join("")}`;
   dashboardMastersRefresh();
@@ -872,44 +879,38 @@ function dashboardMastersRefresh() {
 
 function renderDashboard(data) {
   const counts = data.statusCounts;
-  const cards = [
-    ["Total Project", data.totalProjects, null, null],
-    ["On Progress", counts.ON_PROGRESS, data.totalProjects, "ON_PROGRESS"],
-    ["Pending", counts.PENDING, data.totalProjects, "PENDING"],
-    ["On Hold", counts.ON_HOLD, data.totalProjects, "ON_HOLD"],
-    ["Selesai", counts.SELESAI, data.totalProjects, "SELESAI"],
-  ];
+  const cards = [["Total Project", data.totalProjects, null, null], ...DELIVERY_PHASE_STATUS
+    .slice().sort((a, b) => counts[b] - counts[a]).slice(0, 4)
+    .map((status) => [STATUS_LABEL[status], counts[status], data.totalProjects, status])];
   $("#dashboardSummary").innerHTML = cards.map(([label, count, total, status]) => `<div class="dashboard-kpi"><span class="dashboard-kpi-label">${status ? `<span class="legend-dot" style="background:${DASHBOARD_STATUS_COLORS[status]}" aria-hidden="true"></span>` : ""}${label}</span><strong>${count}</strong>${total === null ? "" : `<span>${total ? Math.round(count / total * 100) : 0}% dari total</span>`}</div>`).join("");
 
   const statusTotal = Object.values(counts).reduce((sum, count) => sum + count, 0);
   let position = 0;
-  const stops = Object.keys(STATUS_LABEL).map((status) => {
+  const stops = DELIVERY_PHASE_STATUS.map((status) => {
     const end = position + (statusTotal ? counts[status] / statusTotal * 100 : 0);
     const stop = `${DASHBOARD_STATUS_COLORS[status]} ${position}% ${end}%`;
     position = end;
     return stop;
   }).join(",");
-  const legend = Object.entries(STATUS_LABEL).map(([status, label]) => {
+  const legend = DELIVERY_PHASE_STATUS.map((status) => {
+    const label = STATUS_LABEL[status];
     const percent = statusTotal ? Math.round(counts[status] / statusTotal * 100) : 0;
     return `<li><span class="legend-dot" style="background:${DASHBOARD_STATUS_COLORS[status]}"></span>${esc(label)} <strong>${counts[status]} (${percent}%)</strong></li>`;
   }).join("");
   $("#dashboardStatusChart").innerHTML = `<div class="donut-layout"><div class="donut" role="img" aria-label="Distribusi status dari ${statusTotal} project" style="background:${statusTotal ? `conic-gradient(${stops})` : "#e9ebf2"}"><div class="donut-hole"><strong>${data.totalProjects}</strong><span>Total Project</span></div></div><ul class="chart-legend">${legend}</ul></div>`;
 
-  const totals = TAHAP_ORDER.map((tahap) => STATUS_TAHAPAN.reduce((sum, status) => sum + data.stageCounts[tahap][status], 0));
-  const maxTotal = Math.max(1, ...totals);
-  const stageRows = TAHAP_ORDER.map((tahap, i) => {
-    const segments = STATUS_TAHAPAN.map((status) => {
-      const count = data.stageCounts[tahap][status];
-      const width = count / maxTotal * 100;
-      return `<span class="stage-segment" title="${esc(DASHBOARD_STAGE_STATUS_LABEL[status])}: ${count}" aria-label="${esc(DASHBOARD_STAGE_STATUS_LABEL[status])}: ${count}" style="width:${width}%;background:${STAGE_STATUS_COLORS[status]}"></span>`;
-    }).join("");
-    return `<div class="stage-chart-row"><span class="stage-chart-name">${esc(TAHAP_LABEL[tahap])}</span><div class="stage-bar" role="img" aria-label="${esc(TAHAP_LABEL[tahap])}: ${totals[i]} project">${segments}</div><strong>${totals[i]}</strong></div>`;
+  const phaseOrder = [...DELIVERY_PHASE_ORDER, "SELESAI"];
+  const maxPhaseCount = Math.max(1, ...phaseOrder.map((phase) => data.deliveryPhaseCounts[phase] || 0));
+  const phaseRows = phaseOrder.map((phase) => {
+    const count = data.deliveryPhaseCounts[phase] || 0;
+    const width = count / maxPhaseCount * 100;
+    const label = phase === "SELESAI" ? "SELESAI" : DELIVERY_PHASE_LABEL[phase];
+    return `<div class="phase-chart-row"><span class="phase-chart-name">${esc(label)}</span><div class="phase-bar" role="img" aria-label="${esc(label)}: ${count} project"><div class="phase-bar-fill" style="width:${width}%"></div></div><strong>${count}</strong></div>`;
   }).join("");
-  const stageLegend = STATUS_TAHAPAN.map((status) => `<li><span class="legend-dot" style="background:${STAGE_STATUS_COLORS[status]}"></span>${esc(DASHBOARD_STAGE_STATUS_LABEL[status])}</li>`).join("");
-  $("#dashboardStageChart").innerHTML = `<div class="stage-chart">${stageRows}</div><ul class="chart-legend" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">${stageLegend}</ul>`;
+  $("#dashboardPhaseChart").innerHTML = `<div class="phase-chart">${phaseRows}</div>`;
 
   $("#dashboardPriorities").innerHTML = data.priorities.length
-    ? `<ol class="priority-list">${data.priorities.map((project) => `<li><span class="priority-name">${esc(project.nama)}</span><span class="priority-meta">${esc(project.kodeProject || "Tanpa kode")} <span class="badge b-${esc(project.prioritas)}">${esc(PRIORITAS_LABEL[project.prioritas] || project.prioritas)}</span><span class="hint">${esc(currentCommitteeStage(project))}</span></span></li>`).join("")}</ol>`
+    ? `<ol class="priority-list">${data.priorities.map((project) => `<li><span class="priority-name">${esc(project.nama)}</span><span class="priority-meta">${esc(project.kodeProject || "Tanpa kode")} <span class="badge b-${esc(project.prioritas)}">${esc(PRIORITAS_LABEL[project.prioritas] || project.prioritas)}</span><span class="hint">${esc(currentDeliveryPhase(project))}</span></span></li>`).join("")}</ol>`
     : `<p class="empty">Belum ada project.</p>`;
 
   $("#dashboardStaleProjects").innerHTML = data.staleProjects.length
@@ -917,7 +918,7 @@ function renderDashboard(data) {
       const hours = project.hoursWithoutUpdate;
       const age = `${Math.floor(hours / 24)} hari`;
       const updated = project.lastProgressAt ? fmtDateTime(project.lastProgressAt) : `Belum pernah<br><small>Dibuat ${fmtDateTime(project.createdAt)}</small>`;
-      return `<tr><td>${esc(project.nama)}</td><td>${esc(project.kodeProject || "-")}</td><td><span class="badge b-${esc(project.status)}">${esc(STATUS_LABEL[project.status] || project.status)}</span></td><td>${esc(project.ownerPic || "-")}</td><td>${updated}<span class="stale-age">${age} tanpa update</span></td></tr>`;
+      return `<tr><td>${esc(project.nama)}</td><td>${esc(project.kodeProject || "-")}</td><td>${statusBadge(project.status)}</td><td>${esc(project.ownerPic || "-")}</td><td>${updated}<span class="stale-age">${age} tanpa update</span></td></tr>`;
     }).join("")}</tbody></table>`
     : `<p class="empty">Tidak ada project aktif yang melewati batas 24 jam tanpa update progress.</p>`;
 }
@@ -929,10 +930,10 @@ function renderDashboardProjects(data, pagination) {
     return;
   }
   const offset = (pagination.page - 1) * pagination.limit;
-  box.innerHTML = `<table><thead><tr><th>No.</th><th>Nama Project</th><th>Kode Project</th><th>Status</th><th>Tahapan Komite</th><th>PIC</th><th>Tanggal Update</th></tr></thead><tbody>${data.map((project, i) => `<tr>
+  box.innerHTML = `<table><thead><tr><th>No.</th><th>Nama Project</th><th>Kode Project</th><th>Status</th><th>SDLC Delivery Phase</th><th>PIC</th><th>Tanggal Update</th></tr></thead><tbody>${data.map((project, i) => `<tr>
     <td>${offset + i + 1}</td><td>${esc(project.nama)}</td><td>${esc(project.kodeProject || "-")}</td>
-    <td><span class="badge b-${esc(project.status)}">${esc(STATUS_LABEL[project.status] || project.status)}</span></td>
-    <td>${esc(currentCommitteeStage(project))}</td><td>${esc(project.ownerPic || "-")}</td>
+    <td>${statusBadge(project.status)}</td>
+    <td>${esc(currentDeliveryPhase(project))}</td><td>${esc(project.ownerPic || "-")}</td>
     <td>${project.updates[0] ? fmtDateTime(project.updates[0].tanggalInput) : "Belum pernah"}</td></tr>`).join("")}</tbody></table>
     <div class="dashboard-pagination"><span>Menampilkan ${offset + 1}–${offset + data.length} dari ${pagination.total} project</span><button type="button" data-dashboard-page="${pagination.page - 1}"${pagination.page <= 1 ? " disabled" : ""}>Sebelumnya</button><span>Halaman ${pagination.page} dari ${Math.max(pagination.totalPages, 1)}</span><button type="button" data-dashboard-page="${pagination.page + 1}"${pagination.page >= pagination.totalPages ? " disabled" : ""}>Berikutnya</button></div>`;
 }
@@ -942,7 +943,7 @@ async function loadDashboardProjects() {
   box.innerHTML = `<p class="empty">Memuat project...</p>`;
   const params = new URLSearchParams({ page: dashboardState.page, limit: dashboardState.limit });
   const form = new FormData($("#dashboardFilterForm"));
-  for (const key of ["search", "status", "tahap", "pmId", "bpId", "prioritas", "unitId", "unitKerjaDeveloper", "tahun"]) {
+  for (const key of ["search", "status", "phase", "pmId", "bpId", "prioritas", "unitId", "unitKerjaDeveloper", "tahun"]) {
     const value = String(form.get(key) || "").trim();
     if (value) params.set(key, value);
   }
@@ -959,7 +960,7 @@ async function loadDashboard() {
   $("#dashboardMessage").innerHTML = "";
   $("#dashboardSummary").innerHTML = `<p class="empty">Memuat ringkasan...</p>`;
   $("#dashboardStatusChart").innerHTML = `<p class="empty">Memuat grafik...</p>`;
-  $("#dashboardStageChart").innerHTML = `<p class="empty">Memuat grafik...</p>`;
+  $("#dashboardPhaseChart").innerHTML = `<p class="empty">Memuat grafik...</p>`;
   $("#dashboardPriorities").innerHTML = `<p class="empty">Memuat project...</p>`;
   $("#dashboardStaleProjects").innerHTML = `<p class="empty">Memuat project...</p>`;
   try {
@@ -969,7 +970,7 @@ async function loadDashboard() {
     $("#dashboardMessage").innerHTML = `<div class="alert error" role="alert">${esc(err.message)} Periksa koneksi server lalu muat ulang.</div>`;
     $("#dashboardSummary").innerHTML = `<p class="empty">Ringkasan tidak dapat dimuat.</p>`;
     $("#dashboardStatusChart").innerHTML = `<p class="empty">Grafik status tidak dapat dimuat.</p>`;
-    $("#dashboardStageChart").innerHTML = `<p class="empty">Grafik tahapan tidak dapat dimuat.</p>`;
+    $("#dashboardPhaseChart").innerHTML = `<p class="empty">Grafik Delivery Phase tidak dapat dimuat.</p>`;
     $("#dashboardPriorities").innerHTML = `<p class="empty">Daftar prioritas tidak dapat dimuat.</p>`;
     $("#dashboardStaleProjects").innerHTML = `<p class="empty">Daftar project belum diupdate tidak dapat dimuat.</p>`;
   }
@@ -979,12 +980,12 @@ async function loadDashboard() {
 
 function dashboardChatMessageMarkup(role, answer, sources = [], truncated = false) {
   const sourceList = sources.length ? `<div class="dashboard-chat-sources"><strong>Sumber:</strong><ul>${sources.map((source) => {
-    const stage = source.currentStage === "SELESAI" ? "Selesai" : TAHAP_LABEL[source.currentStage] || source.currentStage;
+    const phase = source.currentPhase === "SELESAI" ? "Selesai" : DELIVERY_PHASE_LABEL[source.currentPhase] || source.currentPhase;
     const lastUpdate = source.lastProgressAt
       ? new Date(source.lastProgressAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" })
       : "Belum pernah";
     const activity = source.latestUpdate?.aktivitas ? ` — ${source.latestUpdate.aktivitas}` : "";
-    return `<li><strong>${esc(source.nama)}</strong> (${esc(source.kodeProject || "Tanpa kode")}) · ${esc(STATUS_LABEL[source.status] || source.status)} · tahap ${esc(stage)} · prioritas ${esc(PRIORITAS_LABEL[source.prioritas] || source.prioritas)} · PM ${esc(source.pm || "-")} · BP ${esc(source.bp || "-")} · developer ${esc((source.unitKerjaDeveloper || []).join(", ") || "-")} · update terakhir ${esc(lastUpdate)} · ${esc(source.hoursWithoutUpdate)} jam tanpa update${esc(activity)}</li>`;
+    return `<li><strong>${esc(source.nama)}</strong> (${esc(source.kodeProject || "Tanpa kode")}) · ${esc(statusText(source.status))} · Delivery Phase ${esc(phase)} · prioritas ${esc(PRIORITAS_LABEL[source.prioritas] || source.prioritas)} · PM ${esc(source.pm || "-")} · BP ${esc(source.bp || "-")} · developer ${esc((source.unitKerjaDeveloper || []).join(", ") || "-")} · update terakhir ${esc(lastUpdate)} · ${esc(source.hoursWithoutUpdate)} jam tanpa update${esc(activity)}</li>`;
   }).join("")}</ul>${truncated ? `<p class="hint">Sumber menampilkan 20 project pertama.</p>` : ""}</div>` : "";
   return `<article class="dashboard-chat-message ${role}"><p>${esc(answer)}</p>${sourceList}</article>`;
 }
@@ -1025,8 +1026,7 @@ async function sendDashboardChat(rawMessage, clearInput = false) {
 }
 
 function renderAiSummary(data) {
-  const statusLabel = { DRAFT: "Draft", INISIASI: "Inisiasi", ON_PROGRESS: "On Progress", PENDING: "Pending", ON_HOLD: "On Hold", SELESAI: "Selesai" };
-  const distribution = Object.entries(data.statusCounts).filter(([, count]) => count > 0).map(([status, count]) => `${count} ${statusLabel[status] || status}`).join(", ");
+  const distribution = DELIVERY_PHASE_STATUS.filter((status) => data.statusCounts[status] > 0).map((status) => `${data.statusCounts[status]} ${statusText(status)}`).join(", ");
   const priorityLabel = { HIGH: "High", MEDIUM: "Medium", LOW: "Low" };
   const date = (value, options) => new Date(`${value}T12:00:00+07:00`).toLocaleDateString("id-ID", { ...options, timeZone: "Asia/Jakarta" });
   const startDate = new Date(`${data.period.start}T12:00:00+07:00`), endDate = new Date(`${data.period.end}T12:00:00+07:00`);
@@ -1034,7 +1034,7 @@ function renderAiSummary(data) {
     ? `${date(data.period.start, { day: "numeric" })}–${date(data.period.end, { day: "numeric", month: "short", year: "numeric" })}`
     : `${date(data.period.start, { day: "numeric", month: "short", year: "numeric" })}–${date(data.period.end, { day: "numeric", month: "short", year: "numeric" })}`;
   const attention = data.attention.length
-    ? `<ol class="ai-summary-attention">${data.attention.map((item) => `<li><strong>${esc(item.nama)} (${priorityLabel[item.prioritas] || esc(item.prioritas)}, ${esc(statusLabel[item.status] || item.status)}):</strong> ${esc(item.insight)}<p><strong>Tindakan:</strong> ${esc(item.action)}</p></li>`).join("")}</ol>`
+    ? `<ol class="ai-summary-attention">${data.attention.map((item) => `<li><strong>${esc(item.nama)} (${priorityLabel[item.prioritas] || esc(item.prioritas)}, ${esc(statusText(item.status))}):</strong> ${esc(item.insight)}<p><strong>Tindakan:</strong> ${esc(item.action)}</p></li>`).join("")}</ol>`
     : `<p class="empty">Tidak ada project yang ditandai untuk perhatian khusus.</p>`;
   const review = data.review.length
     ? `<h3>Review lintas project</h3><ul>${data.review.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`
@@ -1043,9 +1043,9 @@ function renderAiSummary(data) {
   const dataQuality = data.dataQualityNote ? `<h3>Kualitas data</h3><p>${esc(data.dataQualityNote)}</p>` : "";
   const generatedAt = new Date(data.generatedAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" });
   const dataAsOf = new Date(data.dataAsOf).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" });
-  const progress = `${data.completedProjectCount} project tercatat selesai dan ${data.stageChangeProjectCount} project mencatat kemajuan status tahapan komite selama periode ini.`;
+  const progress = `${data.completedProjectCount} project tercatat selesai dan ${data.deliveryPhaseChangeProjectCount} project mencatat fase baru yang terealisasi selama periode ini.`;
   const staleNotice = data.isStale ? `<div class="alert warn" role="status">Data berubah sejak summary terakhir dibuat. Buat ulang summary jika ingin memperbaruinya.</div>` : "";
-  $("#aiSummaryResult").innerHTML = `${staleNotice}<p><strong>Ringkasan portofolio · ${esc(periodLabel)} · ${data.totalProjects} project</strong></p><p><strong>Kondisi umum:</strong> ${esc(data.condition)} ${data.highPriorityOnHold ? `${data.highPriorityOnHold} project prioritas High berstatus On Hold.` : "Tidak ada project prioritas High berstatus On Hold."} (${esc(distribution)}.)</p><h3>Perlu perhatian</h3>${attention}${review}${blockerPattern}<h3>Perkembangan</h3><p>${esc(progress)}</p>${dataQuality}<p class="ai-summary-meta">Summary dibuat ${esc(generatedAt)} WIB. Data diringkas sampai ${esc(dataAsOf)} WIB. Periksa kembali sebelum digunakan.</p>`;
+  $("#aiSummaryResult").innerHTML = `${staleNotice}<p><strong>Ringkasan portofolio · ${esc(periodLabel)} · ${data.totalProjects} project</strong></p><p><strong>Kondisi umum:</strong> ${esc(data.condition)} (${esc(distribution)}.)</p><h3>Perlu perhatian</h3>${attention}${review}${blockerPattern}<h3>Perkembangan</h3><p>${esc(progress)}</p>${dataQuality}<p class="ai-summary-meta">Summary dibuat ${esc(generatedAt)} WIB. Data diringkas sampai ${esc(dataAsOf)} WIB. Periksa kembali sebelum digunakan.</p>`;
 }
 
 async function loadSavedAiSummary() {
@@ -1097,17 +1097,18 @@ async function generateAiSummary() {
 function updatesTable(list) {
   return `<table class="history"><thead><tr><th>Tanggal &amp; jam</th><th>Status</th><th>Aktivitas / Progress</th><th>Kendala</th><th>Next Action</th><th>Updated by</th></tr></thead><tbody>${list.map((u) => `<tr>
     <td class="nowrap">${fmtDateTime(u.tanggalInput)}</td>
-    <td><span class="badge b-${esc(u.status)}">${esc(STATUS_LABEL[u.status] || u.status)}</span></td>
+    <td>${statusBadge(u.status)}</td>
     <td class="pre">${esc(u.aktivitas)}</td><td class="pre">${esc(u.kendala || "-")}</td><td class="pre">${esc(u.nextAction)}</td>
     <td class="nowrap">${esc(u.modifiedBy ? u.modifiedBy.nama : "-")}</td></tr>`).join("")}</tbody></table>`;
 }
 
-function stageHistoryTable(list) {
-  return `<table class="history"><thead><tr><th>Tanggal &amp; jam</th><th>Tahapan</th><th>Tanggal Rencana</th><th>Status</th><th>Catatan</th><th>Updated by</th></tr></thead><tbody>${list.map((h) => `<tr>
-    <td class="nowrap">${fmtDateTime(h.changedAt)}</td><td>${esc(TAHAP_LABEL[h.tahap] || h.tahap)}</td>
-    <td>${h.tanggalRencana ? esc(String(h.tanggalRencana).slice(0, 10)) : "-"}</td>
-    <td>${esc(STATUS_TAHAP_LABEL[h.status] || h.status)}</td><td class="pre">${esc(h.catatan || "-")}</td>
-    <td class="nowrap">${esc(h.modifiedBy ? h.modifiedBy.nama : "-")}</td></tr>`).join("")}</tbody></table>`;
+function deliveryPhaseHistoryTable(list) {
+  return `<table class="history"><thead><tr><th>Tanggal &amp; jam</th><th>Delivery Phase</th><th>Tanggal Rencana</th><th>Tanggal Realisasi</th><th>Catatan</th><th>Updated by</th></tr></thead><tbody>${list.map((history) => `<tr>
+    <td class="nowrap">${fmtDateTime(history.changedAt)}</td><td>${esc(DELIVERY_PHASE_LABEL[history.phase] || history.phase)}</td>
+    <td>${history.tanggalRencana ? esc(String(history.tanggalRencana).slice(0, 10)) : "-"}</td>
+    <td>${history.tanggalRealisasi ? esc(String(history.tanggalRealisasi).slice(0, 10)) : "-"}</td>
+    <td class="pre">${esc(history.catatan || "-")}</td>
+    <td class="nowrap">${esc(history.modifiedBy ? history.modifiedBy.nama : "-")}</td></tr>`).join("")}</tbody></table>`;
 }
 
 function renderProjectDetail(p) {
@@ -1119,19 +1120,19 @@ function renderProjectDetail(p) {
   const updates = p.updates.length
     ? `<div class="tablewrap">${updatesTable(p.updates)}</div><p class="hint">Menampilkan ${p.updates.length} dari ${totalUpdates} update terakhir.</p>`
     : `<p class="hint">Belum ada riwayat update. Catat lewat menu Update progress.</p>`;
-  const stageList = Array.isArray(p.stages) ? p.stages : [];
-  const stages = stageList.length
-    ? `<div class="tablewrap"><table><thead><tr><th>Tahapan</th><th>Tanggal Rencana</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${stageList.map((x) => `<tr><td>${esc(TAHAP_LABEL[x.tahap] || x.tahap)}</td><td>${date(x.tanggalRencana)}</td><td>${esc(STATUS_TAHAP_LABEL[x.status] || x.status)}</td><td>${esc(x.catatan || "-")}</td></tr>`).join("")}</tbody></table></div>`
-    : `<p class="hint">Belum ada data tahapan.</p>`;
-  const stageHistory = Array.isArray(p.stageHistory) ? p.stageHistory : [];
-  const totalStageHistory = p._count ? p._count.stageHistory : stageHistory.length;
-  const stageHistoryView = stageHistory.length
-    ? `<div class="tablewrap">${stageHistoryTable(stageHistory)}</div><p class="hint">Menampilkan ${stageHistory.length} dari ${totalStageHistory} perubahan tahapan terbaru.</p>`
-    : `<p class="hint">Belum ada riwayat perubahan tahapan.</p>`;
+  const deliveryPhases = Array.isArray(p.deliveryPhases) ? p.deliveryPhases : [];
+  const deliveryPhaseTable = deliveryPhases.length
+    ? `<div class="tablewrap"><table><thead><tr><th>Delivery Phase</th><th>Tanggal Rencana</th><th>Tanggal Realisasi</th><th>Catatan</th></tr></thead><tbody>${deliveryPhases.map((phase) => `<tr><td>${esc(DELIVERY_PHASE_LABEL[phase.phase] || phase.phase)}</td><td>${date(phase.tanggalRencana)}</td><td>${date(phase.tanggalRealisasi)}</td><td>${esc(phase.catatan || "-")}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="hint">Belum ada data Delivery Phase.</p>`;
+  const deliveryPhaseHistory = Array.isArray(p.deliveryPhaseHistory) ? p.deliveryPhaseHistory : [];
+  const totalDeliveryPhaseHistory = p._count ? p._count.deliveryPhaseHistory : deliveryPhaseHistory.length;
+  const deliveryPhaseHistoryView = deliveryPhaseHistory.length
+    ? `<div class="tablewrap">${deliveryPhaseHistoryTable(deliveryPhaseHistory)}</div><p class="hint">Menampilkan ${deliveryPhaseHistory.length} dari ${totalDeliveryPhaseHistory} perubahan Delivery Phase terbaru.</p>`
+    : `<p class="hint">Belum ada riwayat perubahan Delivery Phase.</p>`;
   return `<div class="project-detail"><dl>
     <dt>Kategori</dt><dd>${esc(KATEGORI_LABEL[p.kategori] || p.kategori)}</dd>
     <dt>Jenis</dt><dd>${esc(JENIS_LABEL[p.jenis] || p.jenis)}</dd>
-    <dt>Status</dt><dd>${esc(STATUS_LABEL[p.status] || p.status)}</dd>
+    <dt>Status</dt><dd>${statusBadge(p.status)}</dd>
     <dt>Prioritas</dt><dd>${esc(PRIORITAS_LABEL[p.prioritas] || p.prioritas || "-")}</dd>
     <dt>Project manager</dt><dd>${esc(p.pm ? p.pm.nama : "-")}</dd>
     <dt>Deskripsi</dt><dd>${esc(p.deskripsi)}</dd>
@@ -1143,7 +1144,7 @@ function renderProjectDetail(p) {
     <dt>Target go live</dt><dd>${date(p.targetGoLive)}</dd>
     <dt>Dibuat</dt><dd>${fmtDateTime(p.createdAt)}</dd>
     <dt>Terakhir diperbarui</dt><dd>${fmtDateTime(p.updatedAt)}</dd>
-  </dl><h3>Tahapan Komite</h3>${stages}<h3>Riwayat Perubahan Tahapan Komite</h3>${stageHistoryView}<h3>Dokumen</h3>${docs}<h3>Riwayat Update</h3>${updates}</div>`;
+  </dl><h3>SDLC Delivery Phase</h3>${deliveryPhaseTable}<h3>Riwayat Perubahan Delivery Phase</h3>${deliveryPhaseHistoryView}<h3>Dokumen</h3>${docs}<h3>Riwayat Update</h3>${updates}</div>`;
 }
 
 function renderProjects(list, total) {
@@ -1151,7 +1152,7 @@ function renderProjects(list, total) {
   if (!list.length) { box.innerHTML = `<p class="empty">Belum ada project.</p>`; return; }
   box.innerHTML = `<table><thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Status</th><th>Prioritas</th><th>PM</th><th>BP</th><th>Unit Pengusul</th><th>Unit Kerja/Developer</th><th>Dokumen</th><th>Aksi</th></tr></thead><tbody>${list.map((p) => `<tr>
     <td>${esc(p.kodeProject || "-")}</td><td>${esc(p.nama)}</td><td>${esc(KATEGORI_LABEL[p.kategori] || p.kategori)}</td>
-    <td><span class="badge b-${esc(p.status)}">${esc(STATUS_LABEL[p.status] || p.status)}</span></td><td><span class="badge b-${esc(p.prioritas)}">${esc(PRIORITAS_LABEL[p.prioritas] || p.prioritas || "-")}</span></td>
+    <td>${statusBadge(p.status)}</td><td><span class="badge b-${esc(p.prioritas)}">${esc(PRIORITAS_LABEL[p.prioritas] || p.prioritas || "-")}</span></td>
     <td>${esc(p.pm ? p.pm.nama : "-")}</td><td>${esc(p.bp ? p.bp.nama : "-")}</td><td>${esc(p.unitPengusul ? p.unitPengusul.nama : "-")}</td><td>${esc((p.unitKerjaDeveloper || []).join(", ") || "-")}</td>
     <td><button type="button" class="small" data-docs="${p.id}">${p._count ? p._count.documents : 0} file</button></td>
     <td>${canEditProject(p) ? `<button type="button" class="small" data-edit="${p.id}">Edit</button>` : ""}
@@ -1170,29 +1171,26 @@ function editMasterSelect(name, label, choices, selected) {
   return `<div><label for="edit-${name}">${label}</label><select id="edit-${name}" name="${name}" required>${optionsHtml}</select></div>`;
 }
 
-let editStageInitial = {};
+let editDeliveryPhaseInitial = {};
 
-function editStageCard(t, s) {
-  const opts = Object.entries(STATUS_TAHAP_LABEL).map(([v, l]) => `<option value="${v}"${v === s.status ? " selected" : ""}>${l}</option>`).join("");
-  const f = (field) => `data-es="${t}" data-esf="${field}"`;
-  return `<div class="stage"><h3>${TAHAP_LABEL[t]}</h3>
-    <div><label for="es-${t}-tanggalRencana">Tanggal Rencana</label><input id="es-${t}-tanggalRencana" type="date" ${f("tanggalRencana")} value="${esc(s.tanggalRencana)}"><div class="err" data-eserr="${t}.tanggalRencana"></div></div>
-    <div><label for="es-${t}-status">Status</label><select id="es-${t}-status" ${f("status")}>${opts}</select><div class="err" data-eserr="${t}.status"></div></div>
-    <div><label for="es-${t}-catatan">Catatan</label><textarea id="es-${t}-catatan" maxlength="500" ${f("catatan")}>${esc(s.catatan)}</textarea><div class="err" data-eserr="${t}.catatan"></div></div>
+function editDeliveryPhaseCard(phase, value) {
+  const field = (name) => `data-delivery-phase="${phase}" data-dpf="${name}"`;
+  return `<div class="delivery-phase"><h3>${DELIVERY_PHASE_LABEL[phase]}</h3>
+    <div><label for="edit-phase-${phase}-tanggalRencana">Tanggal Rencana</label><input id="edit-phase-${phase}-tanggalRencana" type="date" ${field("tanggalRencana")} value="${esc(value.tanggalRencana)}"><div class="err" data-dperr="${phase}.tanggalRencana"></div></div>
+    <div><label for="edit-phase-${phase}-tanggalRealisasi">Tanggal Realisasi</label><input id="edit-phase-${phase}-tanggalRealisasi" type="date" ${field("tanggalRealisasi")} value="${esc(value.tanggalRealisasi)}"><div class="err" data-dperr="${phase}.tanggalRealisasi"></div></div>
+    <div><label for="edit-phase-${phase}-catatan">Catatan</label><textarea id="edit-phase-${phase}-catatan" maxlength="500" ${field("catatan")}>${esc(value.catatan)}</textarea><div class="err" data-dperr="${phase}.catatan"></div></div>
   </div>`;
 }
 
 function renderEditForm(p) {
-  // Nilai awal tahapan, untuk mengetahui mana yang berubah. Project lama tanpa baris tahapan memakai nilai bawaan.
-  const byTahap = {};
-  (Array.isArray(p.stages) ? p.stages : []).forEach((x) => { byTahap[x.tahap] = x; });
-  editStageInitial = {};
-  TAHAP_ORDER.forEach((t) => {
-    const x = byTahap[t];
-    editStageInitial[t] = {
-      tanggalRencana: x && x.tanggalRencana ? String(x.tanggalRencana).slice(0, 10) : "",
-      status: x ? x.status : "PLANNED",
-      catatan: x && x.catatan ? x.catatan : "",
+  const byPhase = Object.fromEntries((Array.isArray(p.deliveryPhases) ? p.deliveryPhases : []).map((phase) => [phase.phase, phase]));
+  editDeliveryPhaseInitial = {};
+  DELIVERY_PHASE_ORDER.forEach((phase) => {
+    const value = byPhase[phase];
+    editDeliveryPhaseInitial[phase] = {
+      tanggalRencana: value?.tanggalRencana ? String(value.tanggalRencana).slice(0, 10) : "",
+      tanggalRealisasi: value?.tanggalRealisasi ? String(value.tanggalRealisasi).slice(0, 10) : "",
+      catatan: value?.catatan || "",
     };
   });
   const date = (value) => value ? esc(String(value).slice(0, 10)) : "";
@@ -1213,8 +1211,8 @@ function renderEditForm(p) {
       <div><label for="edit-tanggalProject">Tanggal project</label><input id="edit-tanggalProject" name="tanggalProject" type="date" value="${date(p.tanggalProject)}" required></div>
       <div><label for="edit-targetGoLive">Target go live</label><input id="edit-targetGoLive" name="targetGoLive" type="date" value="${date(p.targetGoLive)}"></div>
     </div>
-    <h3 style="margin:18px 0 8px">Tahapan komite</h3>
-    <div class="stages">${TAHAP_ORDER.map((t) => editStageCard(t, editStageInitial[t])).join("")}</div>
+    <h3 style="margin:18px 0 8px">SDLC Delivery Phase</h3>
+    <div class="delivery-phases">${DELIVERY_PHASE_ORDER.map((phase) => editDeliveryPhaseCard(phase, editDeliveryPhaseInitial[phase])).join("")}</div>
     <p class="hint">Status project, catatan progress, dan dokumen dikelola lewat menu Update progress.</p>
     <div id="editProjectError" class="alert error" role="alert" hidden></div>
     <div class="dialog-actions"><button type="button" data-close-edit>Batal</button><button type="submit" class="primary">Simpan perubahan</button></div>
@@ -1316,24 +1314,24 @@ $("#editProjectDialog").addEventListener("submit", async (e) => {
     group.querySelector("input").focus();
     return;
   }
-  // Hanya tahapan yang berubah yang dikirim
+  // Hanya Delivery Phase yang berubah yang dikirim
   const changes = [];
-  TAHAP_ORDER.forEach((t) => {
-    const ini = editStageInitial[t], cur = {}, diff = {};
-    form.querySelectorAll(`[data-es="${t}"]`).forEach((el) => { cur[el.dataset.esf] = el.value; });
-    if (cur.tanggalRencana !== ini.tanggalRencana) diff.tanggalRencana = cur.tanggalRencana || null;
-    if (cur.status !== ini.status) diff.status = cur.status;
-    if (cur.catatan.trim() !== ini.catatan.trim()) diff.catatan = cur.catatan.trim() || null;
-    if (Object.keys(diff).length) changes.push({ tahap: t, ...diff });
+  DELIVERY_PHASE_ORDER.forEach((phase) => {
+    const initial = editDeliveryPhaseInitial[phase], current = {}, diff = {};
+    form.querySelectorAll(`[data-delivery-phase="${phase}"]`).forEach((el) => { current[el.dataset.dpf] = el.value; });
+    if (current.tanggalRencana !== initial.tanggalRencana) diff.tanggalRencana = current.tanggalRencana || null;
+    if (current.tanggalRealisasi !== initial.tanggalRealisasi) diff.tanggalRealisasi = current.tanggalRealisasi || null;
+    if (current.catatan.trim() !== initial.catatan.trim()) diff.catatan = current.catatan.trim() || null;
+    if (Object.keys(diff).length) changes.push({ phase, ...diff });
   });
-  form.querySelectorAll("[data-eserr]").forEach((el) => { el.textContent = ""; });
-  form.querySelectorAll("[data-es].invalid").forEach((el) => el.classList.remove("invalid"));
+  form.querySelectorAll("[data-dperr]").forEach((el) => { el.textContent = ""; });
+  form.querySelectorAll("[data-delivery-phase].invalid").forEach((el) => el.classList.remove("invalid"));
   submitButton.disabled = true;
   submitButton.textContent = "Menyimpan...";
   error.hidden = true;
   const saved = () => form.dataset.saved === "1";
   try {
-    // Data project disimpan sekali saja; kalau tahapan gagal, percobaan ulang hanya mengirim tahapan
+    // Data project disimpan sekali saja; kalau Delivery Phase gagal, retry hanya mengirim perubahan fase.
     if (!saved()) {
       await api(`/projects/${form.dataset.projectId}`, {
         method: "PUT",
@@ -1343,25 +1341,24 @@ $("#editProjectDialog").addEventListener("submit", async (e) => {
       form.dataset.saved = "1";
     }
     if (changes.length) {
-      await api(`/projects/${form.dataset.projectId}/stages`, jsonOpts("PUT", { stages: changes }));
+      await api(`/projects/${form.dataset.projectId}/delivery-phases`, jsonOpts("PUT", { deliveryPhases: changes }));
     }
     $("#editProjectDialog").close();
-    $("#projectsMessage").innerHTML = `<div class="alert ok">Perubahan project berhasil disimpan${changes.length ? `, ${changes.length} tahapan komite diperbarui` : ""}.</div>`;
+    $("#projectsMessage").innerHTML = `<div class="alert ok">Perubahan project berhasil disimpan${changes.length ? `, ${changes.length} Delivery Phase diperbarui` : ""}.</div>`;
     await loadProjects();
   } catch (err) {
-    // Nomor urut di pesan server mengikuti daftar tahapan yang dikirim, jadi dipetakan balik ke tahapannya
-    const fieldErrs = (err.errors || []).filter((x) => /^stages\.\d+\./.test(x.field));
+    const fieldErrs = (err.errors || []).filter((x) => /^deliveryPhases\.\d+\./.test(x.field));
     fieldErrs.forEach((x) => {
-      const [, k, field] = x.field.match(/^stages\.(\d+)\.(.+)$/);
+      const [, k, field] = x.field.match(/^deliveryPhases\.(\d+)\.(.+)$/);
       const ch = changes[Number(k)];
       if (!ch) return;
-      const out = form.querySelector(`[data-eserr="${ch.tahap}.${field}"]`);
-      const inp = form.querySelector(`[data-es="${ch.tahap}"][data-esf="${field}"]`);
+      const out = form.querySelector(`[data-dperr="${ch.phase}.${field}"]`);
+      const inp = form.querySelector(`[data-delivery-phase="${ch.phase}"][data-dpf="${field}"]`);
       if (out) out.textContent = x.message;
       if (inp) inp.classList.add("invalid");
     });
     error.textContent = saved()
-      ? `Data project sudah tersimpan, tetapi tahapan komite belum tersimpan: ${fieldErrs.length ? "periksa isian yang ditandai" : err.message}. Perbaiki lalu klik Simpan lagi; hanya tahapan yang akan dikirim ulang.`
+      ? `Data project sudah tersimpan, tetapi Delivery Phase belum tersimpan: ${fieldErrs.length ? "periksa isian yang ditandai" : err.message}. Perbaiki lalu klik Simpan lagi; hanya perubahan fase yang akan dikirim ulang.`
       : err.message;
     error.hidden = false;
     if (saved()) loadProjects();
@@ -1420,8 +1417,6 @@ $("#projects").addEventListener("click", async (e) => {
   } catch (err) { $("#projectsMessage").innerHTML = `<div class="alert error">${esc(err.message)}</div>`; }
 });
 
-const ACTIVE_STATUS = ["ON_PROGRESS", "PENDING", "ON_HOLD"];
-
 async function openDeleteProject(id) {
   const r = await api(`/projects/${id}`);
   const p = r.data;
@@ -1433,11 +1428,11 @@ async function openDeleteProject(id) {
     <dl class="rev">
       <dt>Nama</dt><dd>${esc(p.nama)}</dd>
       <dt>Kode project</dt><dd>${esc(p.kodeProject || "-")}</dd>
-      <dt>Status saat ini</dt><dd><span class="badge b-${esc(p.status)}">${esc(label)}</span></dd>
-      <dt>Isi project</dt><dd>${p.documents.length} dokumen, ${p._count ? p._count.updates : p.updates.length} riwayat update, ${Array.isArray(p.stages) ? p.stages.length : 0} tahapan</dd>
+      <dt>Status saat ini</dt><dd>${statusBadge(p.status)}</dd>
+      <dt>Isi project</dt><dd>${p.documents.length} dokumen, ${p._count ? p._count.updates : p.updates.length} riwayat update, ${Array.isArray(p.deliveryPhases) ? p.deliveryPhases.length : 0} Delivery Phase</dd>
     </dl>
-    ${ACTIVE_STATUS.includes(p.status) ? `<div class="alert warn">Project ini masih aktif (status ${esc(label)}). Pastikan memang perlu dihapus.</div>` : ""}
-    <div class="alert error">Tindakan ini permanen. Project beserta tahapan, dokumen (termasuk filenya), dan riwayat update akan terhapus dan tidak bisa dikembalikan.</div>
+    ${p.status !== "SELESAI" ? `<div class="alert warn">Project ini masih aktif (status ${esc(label)}). Pastikan memang perlu dihapus.</div>` : ""}
+    <div class="alert error">Tindakan ini permanen. Project beserta Delivery Phase, dokumen (termasuk filenya), dan riwayat update akan terhapus dan tidak bisa dikembalikan.</div>
     <label class="check"><input type="checkbox" id="deleteConfirmCheck"> Saya mengerti dan ingin menghapus project ini</label>
     <div id="deleteProjectError" class="alert error" role="alert" hidden></div>
     <div class="dialog-actions"><button type="button" data-close-delete>Batal</button><button type="button" class="danger-solid" id="btnConfirmDelete" disabled>Hapus permanen</button></div>`;
@@ -1622,7 +1617,7 @@ $("#configBody").addEventListener("keydown", (e) => {
 });
 
 // ---------- Update progress harian ----------
-const newBlock = () => ({ projectId: "", status: "", aktivitas: "", kendala: "", nextAction: "", docs: [], files: [] });
+const newBlock = () => ({ projectId: "", aktivitas: "", kendala: "", nextAction: "", docs: [], files: [] });
 const daily = { projects: [], savedCount: 0, historyId: "", latestId: "", blocks: [newBlock()], locked: false, busy: false, previewing: false, text: "", previewText: "", stale: false, errors: {} };
 const fmtTodayWIB = () => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 const dailyMsg = (type, msg) => { $("#dailyMessage").innerHTML = msg ? `<div class="alert ${type}">${esc(msg)}</div>` : ""; };
@@ -1636,7 +1631,6 @@ function dailyBlockHtml(i) {
   const dis = daily.locked ? " disabled" : "";
   const projOpts = `<option value="">Pilih project</option>` + daily.projects.filter(canEditProject).map((x) =>
     `<option value="${x.id}"${taken.has(String(x.id)) ? " disabled" : ""}>${esc(x.nama)}${x.kodeProject ? ` (${esc(x.kodeProject)})` : ""}</option>`).join("");
-  const statusOpts = master.enums.status.map((s) => `<option value="${s}">${esc(STATUS_LABEL[s] || s)}</option>`).join("");
   const ro = (label, val) => `<div><label>${label}</label><input class="ro" readonly tabindex="-1" aria-label="${label}" value="${esc(val || "-")}"></div>`;
   const ta = (key, label) => `<div class="full"><label for="d-${key}-${i}">${label}</label><textarea id="d-${key}-${i}" maxlength="1000" data-d="${key}" data-i="${i}" data-ek="items.${i}.${key}"${dis}></textarea><div class="err" data-derr="items.${i}.${key}"></div></div>`;
   const target = p && p.targetGoLive ? String(p.targetGoLive).slice(0, 10) : "-";
@@ -1644,7 +1638,7 @@ function dailyBlockHtml(i) {
     <div class="dblock-head"><strong>Project ${i + 1}</strong>${daily.blocks.length > 1 && !daily.locked ? `<button type="button" class="small danger" data-dremove="${i}">Hapus blok</button>` : ""}</div>
     <div class="grid">
       <div class="full"><label for="d-project-${i}">Project</label><select id="d-project-${i}" data-d="projectId" data-i="${i}" data-ek="items.${i}.projectId"${dis}>${projOpts}</select><div class="err" data-derr="items.${i}.projectId"></div></div>
-      <div><label for="d-status-${i}">Status</label><select id="d-status-${i}" data-d="status" data-i="${i}" data-ek="items.${i}.status"${dis}${p ? "" : " disabled"}>${statusOpts}</select><div class="err" data-derr="items.${i}.status"></div></div>
+      <div><label>Status (otomatis)</label><input class="ro" readonly tabindex="-1" value="${esc(p ? statusText(currentDeliveryPhase(p)) : "Pilih project terlebih dahulu")}"></div>
       ${ro("PIC", p && p.ownerPic)}
       ${ro("Target Penyelesaian", target)}
       ${ro("Prioritas", p && (PRIORITAS_LABEL[p.prioritas] || p.prioritas))}
@@ -1776,7 +1770,7 @@ function markStale() {
 }
 
 const dailyItems = () => daily.blocks.map((b) => ({
-  projectId: b.projectId, status: b.status || undefined,
+  projectId: b.projectId,
   aktivitas: b.aktivitas.trim(), kendala: b.kendala.trim() || null, nextAction: b.nextAction.trim(),
 }));
 
@@ -1955,7 +1949,6 @@ $("#dailyBlocks").addEventListener("change", (e) => {
   if (k !== "projectId") { daily.blocks[e.target.dataset.i][k] = e.target.value; markStale(); return; }
   const i = Number(e.target.dataset.i), b = daily.blocks[i], p = projectOf(e.target.value);
   b.projectId = e.target.value;
-  b.status = p ? p.status : "";
   b.docs = []; b.files = []; // dokumen terikat ke project, jadi file yang menunggu dikosongkan
   markStale();
   delete daily.errors[`items.${i}.projectId`];

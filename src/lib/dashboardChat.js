@@ -1,4 +1,4 @@
-import { currentStageFilter } from "./stages.js";
+import { currentPhaseFilter } from "./deliveryPhases.js";
 import { staleProjectWhere } from "./staleProjects.js";
 
 export function buildDashboardChatWhere(filters, intent, cutoff) {
@@ -16,7 +16,7 @@ export function buildDashboardChatWhere(filters, intent, cutoff) {
       { kodeProject: { contains: filters.projectQuery, mode: "insensitive" } },
     ];
   }
-  if (filters.currentStage) conditions.push(...currentStageFilter(filters.currentStage));
+  if (filters.currentPhase) conditions.push(...currentPhaseFilter(filters.currentPhase));
   if (intent === "list_stale_projects") conditions.push(staleProjectWhere(cutoff));
   if (conditions.length) where.AND = conditions;
   return where;

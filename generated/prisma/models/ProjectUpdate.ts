@@ -41,7 +41,7 @@ export type ProjectUpdateMinAggregateOutputType = {
   projectId: number | null
   tanggal: Date | null
   tanggalInput: Date | null
-  status: $Enums.ProjectStatus | null
+  status: string | null
   aktivitas: string | null
   kendala: string | null
   nextAction: string | null
@@ -53,7 +53,7 @@ export type ProjectUpdateMaxAggregateOutputType = {
   projectId: number | null
   tanggal: Date | null
   tanggalInput: Date | null
-  status: $Enums.ProjectStatus | null
+  status: string | null
   aktivitas: string | null
   kendala: string | null
   nextAction: string | null
@@ -212,7 +212,7 @@ export type ProjectUpdateGroupByOutputType = {
   projectId: number
   tanggal: Date
   tanggalInput: Date
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala: string | null
   nextAction: string
@@ -247,7 +247,7 @@ export type ProjectUpdateWhereInput = {
   projectId?: Prisma.IntFilter<"ProjectUpdate"> | number
   tanggal?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
   tanggalInput?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
-  status?: Prisma.EnumProjectStatusFilter<"ProjectUpdate"> | $Enums.ProjectStatus
+  status?: Prisma.StringFilter<"ProjectUpdate"> | string
   aktivitas?: Prisma.StringFilter<"ProjectUpdate"> | string
   kendala?: Prisma.StringNullableFilter<"ProjectUpdate"> | string | null
   nextAction?: Prisma.StringFilter<"ProjectUpdate"> | string
@@ -278,7 +278,7 @@ export type ProjectUpdateWhereUniqueInput = Prisma.AtLeast<{
   projectId?: Prisma.IntFilter<"ProjectUpdate"> | number
   tanggal?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
   tanggalInput?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
-  status?: Prisma.EnumProjectStatusFilter<"ProjectUpdate"> | $Enums.ProjectStatus
+  status?: Prisma.StringFilter<"ProjectUpdate"> | string
   aktivitas?: Prisma.StringFilter<"ProjectUpdate"> | string
   kendala?: Prisma.StringNullableFilter<"ProjectUpdate"> | string | null
   nextAction?: Prisma.StringFilter<"ProjectUpdate"> | string
@@ -312,7 +312,7 @@ export type ProjectUpdateScalarWhereWithAggregatesInput = {
   projectId?: Prisma.IntWithAggregatesFilter<"ProjectUpdate"> | number
   tanggal?: Prisma.DateTimeWithAggregatesFilter<"ProjectUpdate"> | Date | string
   tanggalInput?: Prisma.DateTimeWithAggregatesFilter<"ProjectUpdate"> | Date | string
-  status?: Prisma.EnumProjectStatusWithAggregatesFilter<"ProjectUpdate"> | $Enums.ProjectStatus
+  status?: Prisma.StringWithAggregatesFilter<"ProjectUpdate"> | string
   aktivitas?: Prisma.StringWithAggregatesFilter<"ProjectUpdate"> | string
   kendala?: Prisma.StringNullableWithAggregatesFilter<"ProjectUpdate"> | string | null
   nextAction?: Prisma.StringWithAggregatesFilter<"ProjectUpdate"> | string
@@ -322,7 +322,7 @@ export type ProjectUpdateScalarWhereWithAggregatesInput = {
 export type ProjectUpdateCreateInput = {
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -335,7 +335,7 @@ export type ProjectUpdateUncheckedCreateInput = {
   projectId: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -345,7 +345,7 @@ export type ProjectUpdateUncheckedCreateInput = {
 export type ProjectUpdateUpdateInput = {
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -358,7 +358,7 @@ export type ProjectUpdateUncheckedUpdateInput = {
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -370,7 +370,7 @@ export type ProjectUpdateCreateManyInput = {
   projectId: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -380,7 +380,7 @@ export type ProjectUpdateCreateManyInput = {
 export type ProjectUpdateUpdateManyMutationInput = {
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -391,7 +391,7 @@ export type ProjectUpdateUncheckedUpdateManyInput = {
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -541,7 +541,7 @@ export type ProjectUpdateUncheckedUpdateManyWithoutProjectNestedInput = {
 export type ProjectUpdateCreateWithoutModifiedByInput = {
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -553,7 +553,7 @@ export type ProjectUpdateUncheckedCreateWithoutModifiedByInput = {
   projectId: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -593,7 +593,7 @@ export type ProjectUpdateScalarWhereInput = {
   projectId?: Prisma.IntFilter<"ProjectUpdate"> | number
   tanggal?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
   tanggalInput?: Prisma.DateTimeFilter<"ProjectUpdate"> | Date | string
-  status?: Prisma.EnumProjectStatusFilter<"ProjectUpdate"> | $Enums.ProjectStatus
+  status?: Prisma.StringFilter<"ProjectUpdate"> | string
   aktivitas?: Prisma.StringFilter<"ProjectUpdate"> | string
   kendala?: Prisma.StringNullableFilter<"ProjectUpdate"> | string | null
   nextAction?: Prisma.StringFilter<"ProjectUpdate"> | string
@@ -603,7 +603,7 @@ export type ProjectUpdateScalarWhereInput = {
 export type ProjectUpdateCreateWithoutProjectInput = {
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -614,7 +614,7 @@ export type ProjectUpdateUncheckedCreateWithoutProjectInput = {
   id?: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -652,7 +652,7 @@ export type ProjectUpdateCreateManyModifiedByInput = {
   projectId: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -661,7 +661,7 @@ export type ProjectUpdateCreateManyModifiedByInput = {
 export type ProjectUpdateUpdateWithoutModifiedByInput = {
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -673,7 +673,7 @@ export type ProjectUpdateUncheckedUpdateWithoutModifiedByInput = {
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -684,7 +684,7 @@ export type ProjectUpdateUncheckedUpdateManyWithoutModifiedByInput = {
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -694,7 +694,7 @@ export type ProjectUpdateCreateManyProjectInput = {
   id?: number
   tanggal: Date | string
   tanggalInput?: Date | string
-  status: $Enums.ProjectStatus
+  status: string
   aktivitas: string
   kendala?: string | null
   nextAction: string
@@ -704,7 +704,7 @@ export type ProjectUpdateCreateManyProjectInput = {
 export type ProjectUpdateUpdateWithoutProjectInput = {
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -715,7 +715,7 @@ export type ProjectUpdateUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -726,7 +726,7 @@ export type ProjectUpdateUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggalInput?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   aktivitas?: Prisma.StringFieldUpdateOperationsInput | string
   kendala?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nextAction?: Prisma.StringFieldUpdateOperationsInput | string
@@ -814,7 +814,7 @@ export type $ProjectUpdatePayload<ExtArgs extends runtime.Types.Extensions.Inter
     projectId: number
     tanggal: Date
     tanggalInput: Date
-    status: $Enums.ProjectStatus
+    status: string
     aktivitas: string
     kendala: string | null
     nextAction: string
@@ -1248,7 +1248,7 @@ export interface ProjectUpdateFieldRefs {
   readonly projectId: Prisma.FieldRef<"ProjectUpdate", 'Int'>
   readonly tanggal: Prisma.FieldRef<"ProjectUpdate", 'DateTime'>
   readonly tanggalInput: Prisma.FieldRef<"ProjectUpdate", 'DateTime'>
-  readonly status: Prisma.FieldRef<"ProjectUpdate", 'ProjectStatus'>
+  readonly status: Prisma.FieldRef<"ProjectUpdate", 'String'>
   readonly aktivitas: Prisma.FieldRef<"ProjectUpdate", 'String'>
   readonly kendala: Prisma.FieldRef<"ProjectUpdate", 'String'>
   readonly nextAction: Prisma.FieldRef<"ProjectUpdate", 'String'>

@@ -58,8 +58,8 @@ export const ModelName = {
   Project: 'Project',
   Document: 'Document',
   ProjectUpdate: 'ProjectUpdate',
-  ProjectStage: 'ProjectStage',
-  ProjectStageHistory: 'ProjectStageHistory',
+  ProjectDeliveryPhase: 'ProjectDeliveryPhase',
+  ProjectDeliveryPhaseHistory: 'ProjectDeliveryPhaseHistory',
   DashboardAiSummary: 'DashboardAiSummary'
 } as const
 
@@ -171,30 +171,30 @@ export const ProjectUpdateScalarFieldEnum = {
 export type ProjectUpdateScalarFieldEnum = (typeof ProjectUpdateScalarFieldEnum)[keyof typeof ProjectUpdateScalarFieldEnum]
 
 
-export const ProjectStageScalarFieldEnum = {
+export const ProjectDeliveryPhaseScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tahap: 'tahap',
+  phase: 'phase',
   tanggalRencana: 'tanggalRencana',
-  status: 'status',
+  tanggalRealisasi: 'tanggalRealisasi',
   catatan: 'catatan'
 } as const
 
-export type ProjectStageScalarFieldEnum = (typeof ProjectStageScalarFieldEnum)[keyof typeof ProjectStageScalarFieldEnum]
+export type ProjectDeliveryPhaseScalarFieldEnum = (typeof ProjectDeliveryPhaseScalarFieldEnum)[keyof typeof ProjectDeliveryPhaseScalarFieldEnum]
 
 
-export const ProjectStageHistoryScalarFieldEnum = {
+export const ProjectDeliveryPhaseHistoryScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tahap: 'tahap',
+  phase: 'phase',
   tanggalRencana: 'tanggalRencana',
-  status: 'status',
+  tanggalRealisasi: 'tanggalRealisasi',
   catatan: 'catatan',
   changedAt: 'changedAt',
   modifiedById: 'modifiedById'
 } as const
 
-export type ProjectStageHistoryScalarFieldEnum = (typeof ProjectStageHistoryScalarFieldEnum)[keyof typeof ProjectStageHistoryScalarFieldEnum]
+export type ProjectDeliveryPhaseHistoryScalarFieldEnum = (typeof ProjectDeliveryPhaseHistoryScalarFieldEnum)[keyof typeof ProjectDeliveryPhaseHistoryScalarFieldEnum]
 
 
 export const DashboardAiSummaryScalarFieldEnum = {

@@ -404,8 +404,8 @@ export const ModelName = {
   Project: 'Project',
   Document: 'Document',
   ProjectUpdate: 'ProjectUpdate',
-  ProjectStage: 'ProjectStage',
-  ProjectStageHistory: 'ProjectStageHistory',
+  ProjectDeliveryPhase: 'ProjectDeliveryPhase',
+  ProjectDeliveryPhaseHistory: 'ProjectDeliveryPhaseHistory',
   DashboardAiSummary: 'DashboardAiSummary'
 } as const
 
@@ -422,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "projectManager" | "businessPartner" | "unit" | "user" | "project" | "document" | "projectUpdate" | "projectStage" | "projectStageHistory" | "dashboardAiSummary"
+    modelProps: "projectManager" | "businessPartner" | "unit" | "user" | "project" | "document" | "projectUpdate" | "projectDeliveryPhase" | "projectDeliveryPhaseHistory" | "dashboardAiSummary"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -944,151 +944,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ProjectStage: {
-      payload: Prisma.$ProjectStagePayload<ExtArgs>
-      fields: Prisma.ProjectStageFieldRefs
+    ProjectDeliveryPhase: {
+      payload: Prisma.$ProjectDeliveryPhasePayload<ExtArgs>
+      fields: Prisma.ProjectDeliveryPhaseFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ProjectStageFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload> | null
+          args: Prisma.ProjectDeliveryPhaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ProjectStageFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         findFirst: {
-          args: Prisma.ProjectStageFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload> | null
+          args: Prisma.ProjectDeliveryPhaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ProjectStageFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         findMany: {
-          args: Prisma.ProjectStageFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>[]
+          args: Prisma.ProjectDeliveryPhaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>[]
         }
         create: {
-          args: Prisma.ProjectStageCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         createMany: {
-          args: Prisma.ProjectStageCreateManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ProjectStageCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>[]
+          args: Prisma.ProjectDeliveryPhaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>[]
         }
         delete: {
-          args: Prisma.ProjectStageDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         update: {
-          args: Prisma.ProjectStageUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         deleteMany: {
-          args: Prisma.ProjectStageDeleteManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ProjectStageUpdateManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ProjectStageUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>[]
+          args: Prisma.ProjectDeliveryPhaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>[]
         }
         upsert: {
-          args: Prisma.ProjectStageUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStagePayload>
+          args: Prisma.ProjectDeliveryPhaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhasePayload>
         }
         aggregate: {
-          args: Prisma.ProjectStageAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectStage>
+          args: Prisma.ProjectDeliveryPhaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectDeliveryPhase>
         }
         groupBy: {
-          args: Prisma.ProjectStageGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProjectStageGroupByOutputType>[]
+          args: Prisma.ProjectDeliveryPhaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectDeliveryPhaseGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ProjectStageCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProjectStageCountAggregateOutputType> | number
+          args: Prisma.ProjectDeliveryPhaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectDeliveryPhaseCountAggregateOutputType> | number
         }
       }
     }
-    ProjectStageHistory: {
-      payload: Prisma.$ProjectStageHistoryPayload<ExtArgs>
-      fields: Prisma.ProjectStageHistoryFieldRefs
+    ProjectDeliveryPhaseHistory: {
+      payload: Prisma.$ProjectDeliveryPhaseHistoryPayload<ExtArgs>
+      fields: Prisma.ProjectDeliveryPhaseHistoryFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ProjectStageHistoryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload> | null
+          args: Prisma.ProjectDeliveryPhaseHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ProjectStageHistoryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         findFirst: {
-          args: Prisma.ProjectStageHistoryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload> | null
+          args: Prisma.ProjectDeliveryPhaseHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ProjectStageHistoryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         findMany: {
-          args: Prisma.ProjectStageHistoryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>[]
+          args: Prisma.ProjectDeliveryPhaseHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>[]
         }
         create: {
-          args: Prisma.ProjectStageHistoryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         createMany: {
-          args: Prisma.ProjectStageHistoryCreateManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseHistoryCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ProjectStageHistoryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>[]
+          args: Prisma.ProjectDeliveryPhaseHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>[]
         }
         delete: {
-          args: Prisma.ProjectStageHistoryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         update: {
-          args: Prisma.ProjectStageHistoryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         deleteMany: {
-          args: Prisma.ProjectStageHistoryDeleteManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseHistoryDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ProjectStageHistoryUpdateManyArgs<ExtArgs>
+          args: Prisma.ProjectDeliveryPhaseHistoryUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ProjectStageHistoryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>[]
+          args: Prisma.ProjectDeliveryPhaseHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>[]
         }
         upsert: {
-          args: Prisma.ProjectStageHistoryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectStageHistoryPayload>
+          args: Prisma.ProjectDeliveryPhaseHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectDeliveryPhaseHistoryPayload>
         }
         aggregate: {
-          args: Prisma.ProjectStageHistoryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectStageHistory>
+          args: Prisma.ProjectDeliveryPhaseHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProjectDeliveryPhaseHistory>
         }
         groupBy: {
-          args: Prisma.ProjectStageHistoryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProjectStageHistoryGroupByOutputType>[]
+          args: Prisma.ProjectDeliveryPhaseHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectDeliveryPhaseHistoryGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ProjectStageHistoryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ProjectStageHistoryCountAggregateOutputType> | number
+          args: Prisma.ProjectDeliveryPhaseHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectDeliveryPhaseHistoryCountAggregateOutputType> | number
         }
       }
     }
@@ -1297,30 +1297,30 @@ export const ProjectUpdateScalarFieldEnum = {
 export type ProjectUpdateScalarFieldEnum = (typeof ProjectUpdateScalarFieldEnum)[keyof typeof ProjectUpdateScalarFieldEnum]
 
 
-export const ProjectStageScalarFieldEnum = {
+export const ProjectDeliveryPhaseScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tahap: 'tahap',
+  phase: 'phase',
   tanggalRencana: 'tanggalRencana',
-  status: 'status',
+  tanggalRealisasi: 'tanggalRealisasi',
   catatan: 'catatan'
 } as const
 
-export type ProjectStageScalarFieldEnum = (typeof ProjectStageScalarFieldEnum)[keyof typeof ProjectStageScalarFieldEnum]
+export type ProjectDeliveryPhaseScalarFieldEnum = (typeof ProjectDeliveryPhaseScalarFieldEnum)[keyof typeof ProjectDeliveryPhaseScalarFieldEnum]
 
 
-export const ProjectStageHistoryScalarFieldEnum = {
+export const ProjectDeliveryPhaseHistoryScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tahap: 'tahap',
+  phase: 'phase',
   tanggalRencana: 'tanggalRencana',
-  status: 'status',
+  tanggalRealisasi: 'tanggalRealisasi',
   catatan: 'catatan',
   changedAt: 'changedAt',
   modifiedById: 'modifiedById'
 } as const
 
-export type ProjectStageHistoryScalarFieldEnum = (typeof ProjectStageHistoryScalarFieldEnum)[keyof typeof ProjectStageHistoryScalarFieldEnum]
+export type ProjectDeliveryPhaseHistoryScalarFieldEnum = (typeof ProjectDeliveryPhaseHistoryScalarFieldEnum)[keyof typeof ProjectDeliveryPhaseHistoryScalarFieldEnum]
 
 
 export const DashboardAiSummaryScalarFieldEnum = {
@@ -1507,30 +1507,16 @@ export type ListEnumPrioritasFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
- * Reference to a field of type 'TahapKomite'
+ * Reference to a field of type 'DeliveryPhase'
  */
-export type EnumTahapKomiteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TahapKomite'>
+export type EnumDeliveryPhaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryPhase'>
     
 
 
 /**
- * Reference to a field of type 'TahapKomite[]'
+ * Reference to a field of type 'DeliveryPhase[]'
  */
-export type ListEnumTahapKomiteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TahapKomite[]'>
-    
-
-
-/**
- * Reference to a field of type 'StatusTahapan'
- */
-export type EnumStatusTahapanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusTahapan'>
-    
-
-
-/**
- * Reference to a field of type 'StatusTahapan[]'
- */
-export type ListEnumStatusTahapanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusTahapan[]'>
+export type ListEnumDeliveryPhaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryPhase[]'>
     
 
 
@@ -1719,8 +1705,8 @@ export type GlobalOmitConfig = {
   project?: Prisma.ProjectOmit
   document?: Prisma.DocumentOmit
   projectUpdate?: Prisma.ProjectUpdateOmit
-  projectStage?: Prisma.ProjectStageOmit
-  projectStageHistory?: Prisma.ProjectStageHistoryOmit
+  projectDeliveryPhase?: Prisma.ProjectDeliveryPhaseOmit
+  projectDeliveryPhaseHistory?: Prisma.ProjectDeliveryPhaseHistoryOmit
   dashboardAiSummary?: Prisma.DashboardAiSummaryOmit
 }
 

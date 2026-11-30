@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { KATEGORI, JENIS, STATUS, TAHAP, STATUS_TAHAPAN, PRIORITAS, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
+import { KATEGORI, JENIS, DELIVERY_PHASES, PRIORITAS, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
 
 const id = (label) =>
   z.coerce
@@ -30,29 +30,26 @@ const projectFields = {
   prioritas: z.enum(PRIORITAS, `Prioritas harus salah satu dari: ${PRIORITAS.join(", ")}`),
 };
 
-const stageSchema = z.object({
-  tahap: z.enum(TAHAP, `Tahapan harus salah satu dari: ${TAHAP.join(", ")}`),
+const deliveryPhaseSchema = z.object({
+  phase: z.enum(DELIVERY_PHASES, `Delivery Phase harus salah satu dari: ${DELIVERY_PHASES.join(", ")}`),
   tanggalRencana: z.iso.date("Tanggal rencana harus berformat YYYY-MM-DD").nullish(),
-  status: z
-    .enum(STATUS_TAHAPAN, `Status tahapan harus salah satu dari: ${STATUS_TAHAPAN.join(", ")}`)
-    .optional(),
+  tanggalRealisasi: z.iso.date("Tanggal realisasi harus berformat YYYY-MM-DD").nullish(),
   catatan: z.string().trim().max(500, "Catatan maksimal 500 karakter").nullish(),
 });
 
-const stagesSchema = z
-  .array(stageSchema)
-  .max(3, "Maksimal 3 tahapan")
-  .refine((list) => new Set(list.map((s) => s.tahap)).size === list.length, {
-    message: "Tahapan tidak boleh duplikat",
+const deliveryPhasesSchema = z
+  .array(deliveryPhaseSchema)
+  .max(DELIVERY_PHASES.length, `Maksimal ${DELIVERY_PHASES.length} Delivery Phase`)
+  .refine((list) => new Set(list.map((item) => item.phase)).size === list.length, {
+    message: "Delivery Phase tidak boleh duplikat",
   });
 
-// POST: semua wajib (kecuali yang nullish), status default INISIASI
+// Status project ditentukan dari tanggal realisasi Delivery Phase.
 export const createProjectSchema = z
   .object({
     ...projectFields,
     prioritas: z.enum(PRIORITAS, `Prioritas harus salah satu dari: ${PRIORITAS.join(", ")}`).default("MEDIUM"),
-    status: z.enum(STATUS, "Status tidak valid").default("INISIASI"),
-    stages: stagesSchema.optional(),
+    deliveryPhases: deliveryPhasesSchema.optional(),
   })
   // ASUMSI SEMENTARA: Addendum wajib punya kode. Hapus kalau tidak wajib.
   .refine((d) => d.jenis !== "ADDENDUM" || d.kodeProject, {
@@ -63,7 +60,7 @@ export const createProjectSchema = z
 // PUT: semua field opsional; perubahan status wajib disertai catatan riwayat.
 export const updateProjectSchema = z.object(projectFields).partial();
   
-  // PUT /projects/:id/stages: kirim hanya tahapan yang berubah
-export const updateStagesSchema = z.object({
-  stages: stagesSchema.min(1, "Kirim minimal satu tahapan"),
+// PUT /projects/:id/delivery-phases: kirim hanya fase yang berubah
+export const updateDeliveryPhasesSchema = z.object({
+  deliveryPhases: deliveryPhasesSchema.min(1, "Kirim minimal satu Delivery Phase"),
 });

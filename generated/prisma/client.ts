@@ -77,15 +77,15 @@ export type Document = Prisma.DocumentModel
  */
 export type ProjectUpdate = Prisma.ProjectUpdateModel
 /**
- * Model ProjectStage
+ * Model ProjectDeliveryPhase
  * 
  */
-export type ProjectStage = Prisma.ProjectStageModel
+export type ProjectDeliveryPhase = Prisma.ProjectDeliveryPhaseModel
 /**
- * Model ProjectStageHistory
+ * Model ProjectDeliveryPhaseHistory
  * 
  */
-export type ProjectStageHistory = Prisma.ProjectStageHistoryModel
+export type ProjectDeliveryPhaseHistory = Prisma.ProjectDeliveryPhaseHistoryModel
 /**
  * Model DashboardAiSummary
  * 
