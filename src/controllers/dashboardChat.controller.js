@@ -1,6 +1,5 @@
 import prisma from "../lib/prisma.js";
 import { PRIORITAS, STATUS, DELIVERY_PHASES, DELIVERY_PHASE_LABEL, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
-import { getCurrentPhase } from "../lib/deliveryPhases.js";
 import { buildDashboardChatWhere } from "../lib/dashboardChat.js";
 import { hoursWithoutProgress, sortStaleProjects } from "../lib/staleProjects.js";
 import { dashboardChatIntentSchema } from "../validators/dashboardChat.validator.js";
@@ -18,7 +17,6 @@ const projectSelect = {
   unitKerjaDeveloper: true,
   pm: { select: { nama: true } },
   bp: { select: { nama: true } },
-  deliveryPhases: { select: { phase: true, tanggalRealisasi: true } },
   updates: {
     take: 1,
     orderBy: { tanggalInput: "desc" },
@@ -36,7 +34,7 @@ function toSource(project, now) {
     nama: project.nama,
     kodeProject: project.kodeProject,
     status: project.status,
-    currentPhase: getCurrentPhase(project.deliveryPhases),
+    currentPhase: project.status,
     prioritas: project.prioritas,
     pm: project.pm?.nama ?? null,
     bp: project.bp?.nama ?? null,

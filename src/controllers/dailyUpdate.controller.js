@@ -2,12 +2,10 @@ import prisma from "../lib/prisma.js";
 import { buildWhatsAppText } from "../lib/whatsapp.js";
 import { todayWIB } from "../lib/dates.js";
 import { canEditProject } from "../middlewares/auth.js";
-import { getCurrentPhase } from "../lib/deliveryPhases.js";
 
 const projectInclude = {
   pm: { select: { nama: true } },
   bp: { select: { nama: true } },
-  deliveryPhases: { select: { phase: true, tanggalRealisasi: true } },
 };
 
 // Ambil semua project yang disebut; kembalikan Map beserta daftar ID yang tidak ada
@@ -32,7 +30,7 @@ function composeText(items, byId, tanggal, { placeholder = false } = {}) {
         nama: p.nama,
         kode: p.kodeProject,
         kategori: p.kategori, 
-        status: getCurrentPhase(p.deliveryPhases),
+        status: it.status ?? p.status,
         prioritas: p.prioritas,
         pmNama: p.pm.nama,
         bpNama: p.bp.nama,
@@ -88,11 +86,11 @@ export async function createDailyUpdates(req, res, next) {
       const created = [];
       for (const it of items) {
         const p = byId.get(it.projectId);
-        const status = getCurrentPhase(p.deliveryPhases);
+        const status = it.status ?? p.status;
 
         await tx.project.update({
           where: { id: p.id },
-          data: { updatedAt: new Date() },
+          data: { status, updatedAt: new Date() },
         });
 
         created.push(

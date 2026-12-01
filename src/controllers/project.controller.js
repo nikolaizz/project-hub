@@ -1,7 +1,7 @@
 import prisma from "../lib/prisma.js";
 import { STATUS, KATEGORI, PRIORITAS, DELIVERY_PHASES, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
 import { removeFiles } from "../lib/files.js";
-import { buildDeliveryPhases, currentPhaseFilter, getCurrentPhase } from "../lib/deliveryPhases.js";
+import { buildDeliveryPhases, currentPhaseFilter } from "../lib/deliveryPhases.js";
 
 // Relasi data master yang ikut dikirim bersama project, tanpa mengambil kolom lain.
 const projectInclude = {
@@ -206,7 +206,7 @@ export async function createProject(req, res, next) {
         ownerPic: d.ownerPic,
         tanggalProject: new Date(d.tanggalProject),
         targetGoLive: d.targetGoLive ? new Date(d.targetGoLive) : null,
-        status: getCurrentPhase(buildDeliveryPhases(d.deliveryPhases)),
+        status: d.status,
         prioritas: d.prioritas,
         deliveryPhases: {
           create: buildDeliveryPhases(d.deliveryPhases),
@@ -263,7 +263,7 @@ export async function updateProject(req, res, next) {
 
     // Hanya ubah field yang memang dikirim
     const data = {};
-    for (const key of ["kategori", "jenis", "nama", "deskripsi", "pmId", "bpId", "unitId", "unitKerjaDeveloper", "ownerPic", "prioritas"]) {
+    for (const key of ["kategori", "jenis", "nama", "deskripsi", "pmId", "bpId", "unitId", "unitKerjaDeveloper", "ownerPic", "prioritas", "status"]) {
       if (key in d) data[key] = d[key];
     }
     if ("kodeProject" in d) data.kodeProject = kode;
@@ -355,9 +355,6 @@ export async function updateDeliveryPhases(req, res, next) {
           });
         }
       }
-
-      const phases = await tx.projectDeliveryPhase.findMany({ where: { projectId } });
-      await tx.project.update({ where: { id: projectId }, data: { status: getCurrentPhase(phases) } });
 
       return tx.projectDeliveryPhase.findMany({
         where: { projectId },

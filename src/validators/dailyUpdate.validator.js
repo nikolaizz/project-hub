@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { STATUS } from "../constants/enums.js";
 
 const projectId = z.coerce.number("Project wajib dipilih").int().positive("Project wajib dipilih");
 const teks = z.string().trim().max(1000, "Maksimal 1000 karakter");
@@ -17,6 +18,7 @@ export const createDailyUpdatesSchema = z.object({
   items: daftar(
     z.object({
       projectId,
+      status: z.enum(STATUS, "Status tidak valid").optional(),
       aktivitas: teks.min(1, "Aktivitas / progress wajib diisi"),
       kendala: teks.nullish(),
       nextAction: teks.min(1, "Next action wajib diisi"),
@@ -29,6 +31,7 @@ export const previewDailyUpdatesSchema = z.object({
   items: daftar(
     z.object({
       projectId,
+      status: z.enum(STATUS, "Status tidak valid").optional(),
       aktivitas: teks.nullish(),
       kendala: teks.nullish(),
       nextAction: teks.nullish(),

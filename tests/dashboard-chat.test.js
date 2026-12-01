@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { dashboardChatIntentSchema, dashboardChatMessageSchema } from "../src/validators/dashboardChat.validator.js";
 import { buildDashboardChatWhere } from "../src/lib/dashboardChat.js";
-import { getCurrentPhase } from "../src/lib/deliveryPhases.js";
+import { currentPhaseFilter } from "../src/lib/deliveryPhases.js";
 import { DELIVERY_PHASES } from "../src/constants/enums.js";
 import { hoursWithoutProgress, staleProjectWhere } from "../src/lib/staleProjects.js";
 
@@ -31,9 +31,9 @@ test("chat intent rejects unsupported enum values and conflicting filters", () =
   assert.equal(dashboardChatIntentSchema.safeParse({ ...valid, filters: { ...emptyFilters, status: "SELESAI", excludeCompleted: true } }).success, false);
 });
 
-test("current Delivery Phase is the first phase without a realization date or Selesai", () => {
-  assert.equal(getCurrentPhase([{ phase: DELIVERY_PHASES[0], tanggalRealisasi: new Date("2026-11-01") }]), DELIVERY_PHASES[1]);
-  assert.equal(getCurrentPhase(DELIVERY_PHASES.map((phase) => ({ phase, tanggalRealisasi: new Date("2026-11-01") }))), "SELESAI");
+test("current Delivery Phase filter uses manually selected project status", () => {
+  assert.deepEqual(currentPhaseFilter(DELIVERY_PHASES[1]), [{ status: DELIVERY_PHASES[1] }]);
+  assert.deepEqual(currentPhaseFilter("SELESAI"), [{ status: "SELESAI" }]);
 });
 
 test("chat query combines PM, BP, developer, current-Delivery-Phase, and stale filters", () => {
@@ -42,7 +42,7 @@ test("chat query combines PM, BP, developer, current-Delivery-Phase, and stale f
   assert.deepEqual(where.pm.is.nama, { contains: "Budi", mode: "insensitive" });
   assert.deepEqual(where.bp.is.nama, { contains: "Rizky", mode: "insensitive" });
   assert.deepEqual(where.unitKerjaDeveloper, { has: "ADV" });
-  assert.deepEqual(where.AND[0], { deliveryPhases: { some: { phase: DELIVERY_PHASES[0], tanggalRealisasi: { not: null } } } });
+  assert.deepEqual(where.AND[0], { status: DELIVERY_PHASES[1] });
   assert.deepEqual(where.AND.at(-1), staleProjectWhere(cutoff));
 });
 

@@ -3,7 +3,6 @@ import prisma from "../lib/prisma.js";
 import { STATUS, DELIVERY_PHASES, DELIVERY_PHASE_LABEL } from "../constants/enums.js";
 import { todayWIB } from "../lib/dates.js";
 import { hoursWithoutProgress, sortStaleProjects, staleProjectWhere } from "../lib/staleProjects.js";
-import { getCurrentPhase } from "../lib/deliveryPhases.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const aiSummaryKey = "portfolio";
@@ -95,7 +94,7 @@ function buildModelProjects(projects, now, today, weeklyBlockers) {
         kendala: safeText(latestUpdate.kendala, 300),
         nextAction: safeText(latestUpdate.nextAction, 300),
       } : null,
-      currentPhase: getCurrentPhase(project.deliveryPhases),
+      currentPhase: project.status,
       deliveryPhases,
     }];
   });
@@ -155,7 +154,7 @@ export async function getDashboard(req, res, next) {
       prisma.project.findMany({
         take: 5,
         orderBy: [{ prioritas: "desc" }, { updatedAt: "desc" }, { id: "desc" }],
-        select: { id: true, nama: true, kodeProject: true, prioritas: true, status: true, deliveryPhases: { select: { phase: true, tanggalRealisasi: true } } },
+        select: { id: true, nama: true, kodeProject: true, prioritas: true, status: true },
       }),
       prisma.project.findMany({
         where: staleProjectWhere(cutoff),
@@ -180,7 +179,6 @@ export async function getDashboard(req, res, next) {
           nama: true,
           status: true,
           targetGoLive: true,
-          deliveryPhases: { select: { phase: true, tanggalRencana: true, tanggalRealisasi: true } },
         },
       }),
     ]);
@@ -195,8 +193,7 @@ export async function getDashboard(req, res, next) {
     const statusCounts = Object.fromEntries(STATUS.map((status) => [status, 0]));
     for (const group of statusGroups) statusCounts[group.status] = group._count._all;
 
-    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, 0]));
-    for (const project of timelineProjects) deliveryPhaseCounts[getCurrentPhase(project.deliveryPhases)] += 1;
+    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, statusCounts[phase]]));
     sortStaleProjects(staleProjects);
 
     res.json({
@@ -261,8 +258,7 @@ export async function createAiSummary(req, res) {
     for (const group of statusGroups) statusCounts[group.status] = group._count._all;
     const priorityCounts = Object.fromEntries(["HIGH", "MEDIUM", "LOW"].map((priority) => [priority, 0]));
     for (const group of priorityGroups) priorityCounts[group.prioritas] = group._count._all;
-    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, 0]));
-    for (const project of projects) deliveryPhaseCounts[getCurrentPhase(project.deliveryPhases)] += 1;
+    const deliveryPhaseCounts = Object.fromEntries([...DELIVERY_PHASES, "SELESAI"].map((phase) => [phase, statusCounts[phase]]));
 
     const projectDetails = new Map(projects.map((project) => [project.id, project]));
     const weeklyBlockers = projects.flatMap((project) => project.updates

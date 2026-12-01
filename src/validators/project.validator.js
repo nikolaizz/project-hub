@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { KATEGORI, JENIS, DELIVERY_PHASES, PRIORITAS, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
+import { KATEGORI, JENIS, STATUS, DELIVERY_PHASES, PRIORITAS, UNIT_KERJA_DEVELOPER } from "../constants/enums.js";
 
 const id = (label) =>
   z.coerce
@@ -27,6 +27,7 @@ const projectFields = {
   ownerPic: z.string().trim().min(1, "Owner / PIC wajib diisi"),
   tanggalProject: z.iso.date("Tanggal project harus berformat YYYY-MM-DD"),
   targetGoLive: z.iso.date("Target go live harus berformat YYYY-MM-DD").nullish(),
+  status: z.enum(STATUS, "Status tidak valid"),
   prioritas: z.enum(PRIORITAS, `Prioritas harus salah satu dari: ${PRIORITAS.join(", ")}`),
 };
 
@@ -44,11 +45,12 @@ const deliveryPhasesSchema = z
     message: "Delivery Phase tidak boleh duplikat",
   });
 
-// Status project ditentukan dari tanggal realisasi Delivery Phase.
+// Status project dipilih manual dan menjadi penanda Delivery Phase aktif.
 export const createProjectSchema = z
   .object({
     ...projectFields,
     prioritas: z.enum(PRIORITAS, `Prioritas harus salah satu dari: ${PRIORITAS.join(", ")}`).default("MEDIUM"),
+    status: z.enum(STATUS, "Status tidak valid").default("ARCHITECTURE_REVIEW_FORUM"),
     deliveryPhases: deliveryPhasesSchema.optional(),
   })
   // ASUMSI SEMENTARA: Addendum wajib punya kode. Hapus kalau tidak wajib.
@@ -57,7 +59,7 @@ export const createProjectSchema = z
     path: ["kodeProject"],
   });
 
-// PUT: semua field opsional; perubahan status wajib disertai catatan riwayat.
+// PUT: semua field opsional.
 export const updateProjectSchema = z.object(projectFields).partial();
   
 // PUT /projects/:id/delivery-phases: kirim hanya fase yang berubah
